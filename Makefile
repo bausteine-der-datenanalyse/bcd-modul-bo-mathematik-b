@@ -18,11 +18,15 @@ RENDER_TARGETS = render-r-folien \
 
 publish: render render-decktape
 
-render: render-aufgaben $(RENDER_TARGETS)
+render: render-aufgaben $(RENDER_TARGETS) write-teacher-link-pages
 
 # Own project, loi-moi prepares c/ from bausteine/*/*/aufgaben as pre-render
 render-aufgaben:
 	quarto render lernpfad/aufgaben
+
+# Teacher link pages of loi-moi (links.html, links-site.html in lernpfad/), not published
+write-teacher-link-pages:
+	quarto run _extensions/matthiasbaitsch/loimoi/write-teacher-link-pages.ts lernpfad
 
 $(RENDER_TARGETS): render-%:
 	cd lernpfad/$* && ../../bausteine/bcd-bausteine-montieren/collect-content.R
@@ -72,8 +76,8 @@ quick-publish:
 quick-snapshot: quick-publish
 	$(MAKE) snapshot
 
-# Check the published pages from the link page of loi-moi (written by render-aufgaben) and the links on them, with
-# lychee (brew install lychee), also run on GitHub after deploying
+# Check the published pages from the link page of loi-moi (written by write-teacher-link-pages) and the links on
+# them, with lychee (brew install lychee), also run on GitHub after deploying
 check-links:
 	grep -o 'https://bausteine-der-datenanalyse\.github\.io/[^"<]*\.html' lernpfad/links-site.html | sort -u \
 		| xargs lychee --no-progress --max-retries 5 --retry-wait-time 10
