@@ -22,6 +22,6 @@ products:
   - ingredients: [bcd-bausteine-r/w-grundlagen-r/aufgaben]
     product-title: Grundlagen R
   - ingredients: [bcd-bausteine-r/w-daten-aufbereiten/aufgaben]
-    product-title: Dateien einlesen und aufbereiten
+    product-title: Daten einlesen und aufbereiten
   - ingredients: [bcd-bausteine-r/w-raeumliche-daten/aufgaben]
     product-title: Räumliche Daten
