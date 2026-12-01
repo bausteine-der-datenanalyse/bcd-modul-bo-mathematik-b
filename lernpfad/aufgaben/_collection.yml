@@ -1,7 +1,9 @@
 name: "${title-slug}"
-
-options:
-  work-files: folder
+recipe: exercises-with-project
+parameters:
+  add:
+    - /_templates/exercises/_quarto.yml
+    - /_templates/exercises/exercises.code-workspace: "${name}-${exercises}.code-workspace"
 
 products:
   - blocks: [bcd-bausteine-r/w-erste-schritte]
