@@ -1,27 +1,28 @@
-product-naming: titles
+name: "${title-slug}"
+
 options:
   work-files: folder
 
 products:
-  - ingredients: [bcd-bausteine-r/w-erste-schritte/aufgaben]
+  - blocks: [bcd-bausteine-r/w-erste-schritte]
     product-title: Erste Schritte
-  - ingredients: [bcd-bausteine-statistik/m-statistische-daten/aufgaben]
+  - blocks: [bcd-bausteine-statistik/m-statistische-daten]
     product-title: Statistische Daten
-  - ingredients: [bcd-bausteine-r/w-ggplot2/aufgaben]
+  - blocks: [bcd-bausteine-r/w-ggplot2]
     product-title: Grundlagen von ggplot2
-  - ingredients: [bcd-bausteine-statistik/m-einzelne-merkmale/aufgaben, bcd-bausteine-r/w-einzelne-merkmale/aufgaben]
+  - blocks: [bcd-bausteine-statistik/m-einzelne-merkmale, bcd-bausteine-r/w-einzelne-merkmale]
     product-title: Untersuchung einzelner Merkmale
-  - ingredients: [bcd-bausteine-statistik/m-kenngroessen/aufgaben, bcd-bausteine-r/w-kenngroessen/aufgaben]
+  - blocks: [bcd-bausteine-statistik/m-kenngroessen, bcd-bausteine-r/w-kenngroessen]
     product-title: Kenngrößen und Beschreibung von Verteilungen
-  - ingredients: [bcd-bausteine-statistik/m-dichtekurven-und-normalverteilung/aufgaben, bcd-bausteine-r/w-dichtekurven-und-normalverteilung/aufgaben]
+  - blocks: [bcd-bausteine-statistik/m-dichtekurven-und-normalverteilung, bcd-bausteine-r/w-dichtekurven-und-normalverteilung]
     product-title: Dichtekurven und Normalverteilung
-  - ingredients: [bcd-bausteine-statistik/m-zwei-merkmale/aufgaben, bcd-bausteine-r/w-zwei-merkmale/aufgaben]
+  - blocks: [bcd-bausteine-statistik/m-zwei-merkmale, bcd-bausteine-r/w-zwei-merkmale]
     product-title: Untersuchung von zwei Merkmalen
-  - ingredients: [bcd-bausteine-r/w-weitere-geoms-und-plots-aufbereiten/aufgaben]
+  - blocks: [bcd-bausteine-r/w-weitere-geoms-und-plots-aufbereiten]
     product-title: Plots aufbereiten
-  - ingredients: [bcd-bausteine-r/w-grundlagen-r/aufgaben]
+  - blocks: [bcd-bausteine-r/w-grundlagen-r]
     product-title: Grundlagen R
-  - ingredients: [bcd-bausteine-r/w-daten-aufbereiten/aufgaben]
+  - blocks: [bcd-bausteine-r/w-daten-aufbereiten]
     product-title: Daten einlesen und aufbereiten
-  - ingredients: [bcd-bausteine-r/w-raeumliche-daten/aufgaben]
+  - blocks: [bcd-bausteine-r/w-raeumliche-daten]
     product-title: Räumliche Daten

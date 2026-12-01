@@ -3,21 +3,29 @@ import { AttachSrc } from "./attach-src.ts";
 import { ExerciseScaffold } from "./exercise-scaffold.ts";
 import { ExerciseSheet } from "./exercise-sheet.ts";
 import { ExerciseSolution } from "./exercise-solution.ts";
+import { InsertLinksPage } from "./insert-links-page.ts";
+import { NotebookVersion } from "./notebook-version.ts";
 import { ProcessingStep } from "./processing-step.ts";
+import { ReplaceCode } from "./replace-code.ts";
 import { ShowMarkers } from "./show-markers.ts";
 
 // What steps added by their name may need
 export interface StepContext {
   srcFiles: string[]; // the files of `src/`, absolute
   appendix: string; // heading of the appendix
+  links: Record<string, string>; // label → file for the links page, placeholders filled in
 }
 
 // Steps that can be added by their name in `process`
 const steps: Record<string, (context: StepContext) => ProcessingStep> = {
-  "attach-src": (context) => new AttachSrc(context.srcFiles, context.appendix),
+  "attach-src": (context) => new AttachSrc(context.appendix, context.srcFiles),
   "exercise-sheet": () => new ExerciseSheet(),
   "exercise-scaffold": () => new ExerciseScaffold(),
   "exercise-solution": () => new ExerciseSolution(),
+  "insert-links-page": (context) => new InsertLinksPage(context.links),
+  "notebook-scaffold": () => new NotebookVersion("lm-scaffold"),
+  "notebook-solution": () => new NotebookVersion("lm-solution"),
+  "replace-code": () => new ReplaceCode(),
   "show-markers": () => new ShowMarkers(),
 };
 
