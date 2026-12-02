@@ -91,6 +91,8 @@ make render           # rendert alle Projekte (render-<ordner>, z. B. render-r-f
                       # jeweils erst collect-content.R (füllt c/, legt Symlinks an), dann quarto render;
                       # aufgaben und r-folien nur quarto render (loi-moi als Pre-Render)
 make render-decktape   # Folien (r-folien) per decktape als PDF
+make preview FILE=bausteine/…/folien/folien.qmd  # Vorschau einer Datei in bausteine/ im Format ihres Ordners
+                      # (in VS Code Cmd+Shift+B, .vscode/tasks.json)
 make snapshot          # PDFs (Folien, Skript, Aufgaben) nach __snapshot/<projekt>, diff-snapshot zum Vergleich
 make quick-snapshot    # nur das Nötige rendern (Skript parallel), dann snapshot
 make update-extension  # Extension quarto-tinh im Hauptordner und in den Submodulen statistik und r aktualisieren

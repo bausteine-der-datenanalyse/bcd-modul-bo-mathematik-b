@@ -27,6 +27,20 @@ render-aufgaben:
 render-r-folien:
 	quarto render lernpfad/r-folien
 
+# Preview of one file in bausteine/ with the format of its folder, e.g.
+# make preview FILE=bausteine/bcd-bausteine-r/w-ggplot2/folien/folien.qmd
+# The submodules are Quarto projects of their own with tinh; R slides as revealjs, statistics slides as Typst.
+# In VS Code the default build task (Cmd+Shift+B, .vscode/tasks.json) runs it for the open file
+preview:
+	@case "$(FILE)" in \
+		*/bcd-bausteine-r/*/folien/*|*/veranstaltung/*/folien/*) format=tinh-slides-revealjs ;; \
+		*/folien/*) format=tinh-slides-typst ;; \
+		*/skript/*) format=tinh-notes-html ;; \
+		*/aufgaben/*) format=tinh-assignments-html ;; \
+		*) echo "FILE must be in a folder folien/, skript/ or aufgaben/: $(FILE)"; exit 1 ;; \
+	esac; \
+	quarto preview "$(FILE)" --to $$format
+
 # Teacher link pages of loi-moi (links.html, links-site.html in lernpfad/), not published
 write-teacher-link-pages:
 	quarto run _extensions/matthiasbaitsch/loimoi/write-teacher-link-pages.ts lernpfad
