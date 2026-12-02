@@ -24,6 +24,7 @@
 - [ ]  Grafiken in den Aufgaben Kenngrößen (`bcd-bausteine-statistik/m-kenngroessen/aufgaben`) mit R erzeugen statt
   als SVG/PNG in `_bilder/` (`mittelwert-stange-ue`, `median-funktion-1…9`, `lorenzkurve(-e)`, Lösungen
   `l-kenngroessen-*.png`), wie beim Skript (Vorbild: `m-zwei-merkmale`).
+- [ ]  Aufgabe „Ein erster Plot Schritt für Schritt“ (`bcd-bausteine-r/w-ggplot2/aufgaben/10-erster-plot.qmd`): Im Lösungsblatt von loi-moi stehen die Überschriften „Schritt 1“ bis „Schritt 7“ ohne Inhalt, weil die Schritte nur vorgegebenen Code enthalten (läuft in der Lösung verborgen). Aufgabe so umbauen, dass die Lösung etwas zeigt, oder ohne Überschriften.
 - [ ]
 - [X]  Lösungen wie in numPDE als `::: {.tinh-solution}`-Block am Ende des `#exr-…`-Divs statt in eigenen
   `.sol.qmd`-Dateien (35 Stück in `bcd-bausteine-statistik` und `bcd-bausteine-r`). Aufgabenblatt mit
@@ -31,14 +32,11 @@
   `solution-scaffold.lua` der Extension, „Keine Lösung.“ setzt der Filter). Dann vereinfacht sich
   `assignment_paper_job_do` in `collect-content.R` (Blatt einmal zusammensetzen, Lösungsblatt nur anderer Kopf).
   Vorher prüfen, ob andere Projekte die Bausteine oder `collect-content.R` mit `.sol.qmd` nutzen.
-- [ ]  Eigener Job für Foliensätze in `collect-content.R` (zurückgestellt, funktioniert im Moment auch so). Name
-  z. B. `slides-project`, analog `assignment-paper`. Er legt fest, wie ein Foliensatz-Ordner aussieht (`folien.qmd`, `folien.code-workspace`,
-  optional `bilder/`, `daten/`, `skripte/`), und erledigt Webfassung in `c/` und Zip (mit `_quarto.yml` aus
-  `quarto-template.yml` und Extension) in einem Schritt.
-
-  - Ersetzt die fast gleichen `jobs-on-parts` in `lernpfad/r-folien/content.yml` und
-    `lernpfad/veranstaltung/content.yml` (dort sind die `exclude-patterns` schon auseinandergelaufen, `.graffle`).
-  - Ggf. auch für `r-folien-alle` (nur Webfassung, mit `transform`) nutzbar machen.
+- [ ]  Foliensätze mit loi-moi (Rezept `slides-with-project`: Webfassung in `c/` und Zip in einem Schritt) statt mit den fast gleichen `jobs-on-parts` in `collect-content.R`; ersetzt den zurückgestellten eigenen Job `slides-project`.
+  - [X]  `r-folien`: eigenes Quarto-Projekt `lernpfad/r-folien` (`_collection.yml`; `_metadata.yml` auch als `_quarto.yml` im Zip); Affinity-Dateien der Folien in `_source/`, Rohdaten in `_daten-rohdaten/`.
+  - [ ]  Links in Moodle auf die R-Folien anpassen: neue URLs `c/01-erste-schritte/01-erste-schritte.html`, Zips `01-erste-schritte-projekt.zip` (`make check-moodle-links`).
+  - [ ]  `veranstaltung` (dort sind die `exclude-patterns` schon auseinandergelaufen, `.graffle`).
+  - [ ]  Ggf. `r-folien-alle` (nur Webfassung, mit `transform`).
 - [ ]  Pfade in `administration/*.bat` aktualisieren: noch ohne `lernpfad/`, `03-prepare-render.bat` bereitet nur
   `folien-r-alle` und `skript` vor, `04-render.bat` rendert nicht alle Projekte (Abgleich mit `Makefile`).
 - [X]  Folien `01-erste-schritte` (`r-folien`): Abstände in der gt-Tabelle viel zu groß. Ähnlich große

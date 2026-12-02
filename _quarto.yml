@@ -3,6 +3,5 @@ lang: de
 project:
   output-dir: __output
   render:
-    - lernpfad/r-folien/
     - lernpfad/statistik-folien/
     - lernpfad/veranstaltung/

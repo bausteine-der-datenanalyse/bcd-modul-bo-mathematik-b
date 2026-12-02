@@ -24,9 +24,11 @@ lernpfad/statistik-skript/bcd-style-notes.css
 lernpfad/*/_extensions
 lernpfad/*/_brand
 
-# Aufgaben (loi-moi): eigenes Quarto-Projekt, Symlinks eingecheckt
+# Aufgaben und R-Folien (loi-moi): eigene Quarto-Projekte, Symlinks eingecheckt
 !lernpfad/aufgaben/_extensions
 !lernpfad/aufgaben/_brand
+!lernpfad/r-folien/_extensions
+!lernpfad/r-folien/_brand
 
 /.quarto/
 **/*.quarto_ipynb

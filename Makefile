@@ -3,14 +3,13 @@ DECKTAPE_ARGS ?=
 
 DECKTAPE_DIRS = lernpfad/r-folien/c
 
-# Aufgaben: one folder per sheet (loi-moi), those with PDFs in __output
-SNAPSHOT_DIRS = $(sort $(patsubst __output/%/,%,$(dir $(wildcard __output/lernpfad/aufgaben/c/*/*.pdf)))) \
-                lernpfad/r-folien/c \
+# Aufgaben and R slides: one folder per product (loi-moi), those with PDFs in __output
+SNAPSHOT_DIRS = $(sort $(patsubst __output/%/,%,$(dir $(wildcard __output/lernpfad/aufgaben/c/*/*.pdf \
+                                                                  __output/lernpfad/r-folien/c/*/*.pdf)))) \
                 lernpfad/statistik-folien/c/folien \
                 lernpfad/statistik-skript
 
-RENDER_TARGETS = render-r-folien \
-                 render-r-folien-alle \
+RENDER_TARGETS = render-r-folien-alle \
                  render-statistik-folien \
                  render-statistik-skript \
                  render-veranstaltung \
@@ -18,11 +17,15 @@ RENDER_TARGETS = render-r-folien \
 
 publish: render render-decktape
 
-render: render-aufgaben $(RENDER_TARGETS) write-teacher-link-pages
+render: render-aufgaben render-r-folien $(RENDER_TARGETS) write-teacher-link-pages
 
 # Own project, loi-moi prepares c/ from bausteine/*/*/aufgaben as pre-render
 render-aufgaben:
 	quarto render lernpfad/aufgaben
+
+# Own project, loi-moi prepares c/ from bausteine/bcd-bausteine-r/*/folien as pre-render
+render-r-folien:
+	quarto render lernpfad/r-folien
 
 # Teacher link pages of loi-moi (links.html, links-site.html in lernpfad/), not published
 write-teacher-link-pages:
@@ -34,7 +37,7 @@ $(RENDER_TARGETS): render-%:
 
 render-decktape:
 	for d in $(DECKTAPE_DIRS); do \
-		find __output/$$d -maxdepth 1 -name '*.html' -print0; \
+		find __output/$$d -maxdepth 2 -name '*.html' -print0; \
 	done | \
 		xargs -0 -P $(PDF_JOBS) -I {} \
 			sh -c 'decktape reveal $(DECKTAPE_ARGS) -s 1050x700 -p 200 "$$1" "$${1%.html}.pdf"' _ {}
@@ -137,6 +140,7 @@ update-commit: update-from-github commit
 clean:
 	rm -rf __output .quarto
 	rm -rf lernpfad/aufgaben/c lernpfad/aufgaben/.quarto
+	rm -rf lernpfad/r-folien/c lernpfad/r-folien/.quarto
 	for f in $(RENDER_TARGETS:render-%=lernpfad/%); do \
 		rm -rf $$f/c $$f/.quarto $$f/_bcd-setup.* $$f/*.bib $$f/bcd-style-notes.css \
 			$$f/*_files $$f/index.html $$f/site_libs; \
