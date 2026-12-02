@@ -77,10 +77,11 @@ quick-snapshot: quick-publish
 	$(MAKE) snapshot
 
 # Check the published pages from the link page of loi-moi (written by write-teacher-link-pages) and the links on
-# them, with lychee (brew install lychee), also run on GitHub after deploying
+# them, with lychee (brew install lychee), also run on GitHub after deploying. At most 16 requests at a time, with the
+# default of 128 GitHub Pages answers single requests with 503
 check-links:
 	grep -o 'https://bausteine-der-datenanalyse\.github\.io/[^"<]*\.html' lernpfad/links-site.html | sort -u \
-		| xargs lychee --no-progress --max-retries 5 --retry-wait-time 10
+		| xargs lychee --no-progress --max-concurrency 16 --max-retries 5 --retry-wait-time 10
 
 # Check the links in the Moodle course (URL activities and texts) through the web service, only locally: token in
 # ~/.config/moodle/token (not in the repo), sent by POST. jq unescapes the JSON, links to Moodle itself are skipped
