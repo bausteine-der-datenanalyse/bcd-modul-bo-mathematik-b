@@ -1,0 +1,17 @@
+recipe: slides-with-project
+compartment: folien
+name: "${block-folder}"
+parameters:
+  add:
+    - folien.code-workspace: "${name}.code-workspace"
+    - ./_metadata.yml: _quarto.yml
+    - ./_brand
+    - ./_extensions/matthiasbaitsch/tinh-slides: _extensions/matthiasbaitsch/tinh-slides
+    - ./_extensions/matthiasbaitsch/tinh-macros: _extensions/matthiasbaitsch/tinh-macros
+    - ./_extensions/matthiasbaitsch/tinh-common: _extensions/matthiasbaitsch/tinh-common
+  links:
+    Projekt zu den Folien: "${project-files}"
+
+products:
+  - blocks: [veranstaltung/einfuehrung]
+    product-title: Mathematik B

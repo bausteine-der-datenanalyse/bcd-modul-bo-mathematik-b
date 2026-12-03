@@ -42,14 +42,14 @@ lernpfad/                  Quarto-Projekte des Lernpfads, Namen nach dem Muster 
   veranstaltung              Folien zur Veranstaltung (Einführung, …), einzeln und als Zip
   weitere-unterlagen         sonstiges Material (Schreiben/Präsentieren mit Quarto)
 __output/                   gerenderte Unterlagen, wird auf GitHub Pages veröffentlicht
-_quarto.yml                Quarto-Projekt für alles außer statistik-skript, r-folien-alle, weitere-unterlagen, aufgaben, r-folien
+_quarto.yml                Quarto-Projekt für alles außer statistik-skript, r-folien-alle, weitere-unterlagen, aufgaben, r-folien, veranstaltung
 _brand/                    HSBO-Brand (hsbo-brand)
 _extensions/               Quarto-Extension tinh
 ```
 
 ### Bausteine zusammensetzen
 
-Die Inhalte werden nicht in den Projektordnern geschrieben, sondern in den Bausteine-Repos. Jedes Projekt außer `aufgaben`, `r-folien` und `r-folien-alle` hat eine `content.yml`. Sie legt fest, welche Bausteine `bausteine/bcd-bausteine-montieren/collect-content.R` in den Ordner `c/` des Projekts kopiert. Quarto rendert anschließend den Inhalt von `c/`.
+Die Inhalte werden nicht in den Projektordnern geschrieben, sondern in den Bausteine-Repos. Jedes Projekt außer `aufgaben`, `r-folien`, `r-folien-alle` und `veranstaltung` hat eine `content.yml`. Sie legt fest, welche Bausteine `bausteine/bcd-bausteine-montieren/collect-content.R` in den Ordner `c/` des Projekts kopiert. Quarto rendert anschließend den Inhalt von `c/`.
 
 ```
 bausteine/*  --collect-content.R + content.yml-->  <projekt>/c/  --quarto render-->  __output/<pfad>
@@ -66,14 +66,14 @@ sind in der [README von bcd-bausteine-montieren](bausteine/bcd-bausteine-montier
 | `lernpfad/r-folien` (loi-moi) | `w-*/folien` aus `bcd-bausteine-r`         | je Modul ein Ordner `NN-name/` mit Foliensatz und Projekt-Zip |
 | `lernpfad/r-folien-alle` (loi-moi) | `w-*/folien` aus `bcd-bausteine-r`    | je Modul ein Ordner `NN-name/` mit dem Foliensatz als Kapitel eines Dokuments |
 | `lernpfad/aufgaben` (loi-moi) | `m-*/aufgaben` und `w-*/aufgaben`          | je Blatt ein Ordner `NN-name/` mit Aufgabenblatt, Lösung und Zip |
-| `lernpfad/veranstaltung`  | `*/folien` aus `bausteine/veranstaltung`       | ein Foliensatz `NN-name.qmd` je Ordner, Zips       |
+| `lernpfad/veranstaltung` (loi-moi) | `*/folien` aus `bausteine/veranstaltung` | je Foliensatz ein Ordner `NN-name/` mit Foliensatz und Projekt-Zip |
 | `lernpfad/weitere-unterlagen` | `w-schreiben-mit-quarto`, `w-praesentationen-mit-quarto` | Zips zum Herunterladen                   |
 
-`aufgaben`, `r-folien` und `r-folien-alle` setzt statt `collect-content.R` die Quarto-Extension [loi-moi](https://github.com/matthiasbaitsch/quarto-loi-moi) zusammen: Die `_collection.yml` nennt das Rezept und die Bausteine je Produkt, der Pre-Render im `_quarto.yml` der Sammlung füllt `c/`. Dafür reicht `quarto render lernpfad/aufgaben`, `quarto render lernpfad/r-folien` bzw. `quarto render lernpfad/r-folien-alle`. Die PDFs der R-Folien erzeugt `make render-decktape`.
+`aufgaben`, `r-folien`, `r-folien-alle` und `veranstaltung` setzt statt `collect-content.R` die Quarto-Extension [loi-moi](https://github.com/matthiasbaitsch/quarto-loi-moi) zusammen: Die `_collection.yml` nennt das Rezept und die Bausteine je Produkt, der Pre-Render im `_quarto.yml` der Sammlung füllt `c/`. Dafür reicht `quarto render lernpfad/aufgaben`, `quarto render lernpfad/r-folien`, `quarto render lernpfad/r-folien-alle` bzw. `quarto render lernpfad/veranstaltung`. Die PDFs der R-Folien erzeugt `make render-decktape`.
 
 ### Quarto-Projekte
 
-Wie im Informatik-Projekt gibt es ein Quarto-Projekt im Hauptordner (`_quarto.yml`, `_brand/`, `_extensions/`). Nur das Book `lernpfad/statistik-skript`, `lernpfad/weitere-unterlagen` (eigenständige Projekte wie bei den Studierenden) sowie die loi-moi-Sammlungen `lernpfad/aufgaben`, `lernpfad/r-folien` und `lernpfad/r-folien-alle` (ein Book) haben ein eigenes `_quarto.yml`. `statistik-skript` findet Extension und Brand über Symlinks, die `collect-content.R` anlegt, bei `aufgaben`, `r-folien` und `r-folien-alle` sind die Symlinks eingecheckt. Die übrigen Projekte haben nur ein `_metadata.yml` (falls nötig), das auch für `c/` gilt. Die Ausgabe landet unter demselben Pfad in `__output`, z. B. `__output/lernpfad/r-folien`.
+Wie im Informatik-Projekt gibt es ein Quarto-Projekt im Hauptordner (`_quarto.yml`, `_brand/`, `_extensions/`). Nur das Book `lernpfad/statistik-skript`, `lernpfad/weitere-unterlagen` (eigenständige Projekte wie bei den Studierenden) sowie die loi-moi-Sammlungen `lernpfad/aufgaben`, `lernpfad/r-folien`, `lernpfad/r-folien-alle` (ein Book) und `lernpfad/veranstaltung` haben ein eigenes `_quarto.yml`. `statistik-skript` findet Extension und Brand über Symlinks, die `collect-content.R` anlegt, bei `aufgaben`, `r-folien`, `r-folien-alle` und `veranstaltung` sind die Symlinks eingecheckt. Die übrigen Projekte haben nur ein `_metadata.yml` (falls nötig), das auch für `c/` gilt. Die Ausgabe landet unter demselben Pfad in `__output`, z. B. `__output/lernpfad/r-folien`.
 
 ### Aussehen
 

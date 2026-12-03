@@ -1,0 +1,14 @@
+project:
+  type: default
+  output-dir: ../../__output/lernpfad/veranstaltung
+  pre-render: _extensions/matthiasbaitsch/loimoi/pre-render.ts
+  render:
+    - c/**/*.qmd
+
+# Auch das _quarto.yml im Projekt der Studierenden (siehe add in _collection.yml)
+metadata-files:
+  - _metadata.yml
+
+# Ergebnisse in _freeze/, außerhalb von c/, das loi-moi vor jedem Rendern leert
+execute:
+  freeze: auto

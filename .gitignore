@@ -32,6 +32,8 @@ lernpfad/*/_brand
 !lernpfad/r-folien/_brand
 !lernpfad/r-folien-alle/_extensions
 !lernpfad/r-folien-alle/_brand
+!lernpfad/veranstaltung/_extensions
+!lernpfad/veranstaltung/_brand
 
 /.quarto/
 **/*.quarto_ipynb

@@ -35,7 +35,8 @@
 - [ ]  Foliensätze mit loi-moi (Rezept `slides-with-project`: Webfassung in `c/` und Zip in einem Schritt) statt mit den fast gleichen `jobs-on-parts` in `collect-content.R`; ersetzt den zurückgestellten eigenen Job `slides-project`.
   - [X]  `r-folien`: eigenes Quarto-Projekt `lernpfad/r-folien` (`_collection.yml`; `_metadata.yml` auch als `_quarto.yml` im Zip); Affinity-Dateien der Folien in `_source/`, Rohdaten in `_daten-rohdaten/`.
   - [ ]  Links in Moodle auf die R-Folien anpassen: neue URLs `c/01-erste-schritte/01-erste-schritte.html`, Zips `01-erste-schritte-projekt.zip` (`make check-moodle-links`).
-  - [ ]  `veranstaltung` (dort sind die `exclude-patterns` schon auseinandergelaufen, `.graffle`).
+  - [X]  `veranstaltung`: Rezept `slides-with-project`; Affinity-/OmniGraffle-Dateien in `_source/`, Screenshots ohne Leerzeichen umbenannt.
+  - [ ]  Links in Moodle auf die Einführung anpassen: neue URLs `c/01-einfuehrung/01-einfuehrung.html`, Zip `01-einfuehrung-projekt.zip` (`make check-moodle-links`).
   - [X]  `r-folien-alle`: Rezept `slides-book` (Book, jeder Foliensatz ein Kapitel), `freeze: auto`, `_freeze/` nicht eingecheckt.
 - [ ]  Pfade in `administration/*.bat` aktualisieren: noch ohne `lernpfad/`, `03-prepare-render.bat` bereitet nur
   `folien-r-alle` und `skript` vor, `04-render.bat` rendert nicht alle Projekte (Abgleich mit `Makefile`).

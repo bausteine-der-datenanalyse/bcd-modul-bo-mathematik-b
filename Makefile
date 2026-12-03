@@ -11,12 +11,12 @@ SNAPSHOT_DIRS = $(sort $(patsubst __output/%/,%,$(dir $(wildcard __output/lernpf
 
 RENDER_TARGETS = render-statistik-folien \
                  render-statistik-skript \
-                 render-veranstaltung \
                  render-weitere-unterlagen
 
 publish: render render-decktape
 
-render: render-aufgaben render-r-folien render-r-folien-alle $(RENDER_TARGETS) write-teacher-link-pages
+render: render-aufgaben render-r-folien render-r-folien-alle render-veranstaltung $(RENDER_TARGETS) \
+        write-teacher-link-pages
 
 # Own project, loi-moi prepares c/ from bausteine/*/*/aufgaben as pre-render
 render-aufgaben:
@@ -29,6 +29,10 @@ render-r-folien:
 # Own project (book), loi-moi prepares c/ from bausteine/bcd-bausteine-r/*/folien as pre-render
 render-r-folien-alle:
 	quarto render lernpfad/r-folien-alle
+
+# Own project, loi-moi prepares c/ from bausteine/veranstaltung/*/folien as pre-render
+render-veranstaltung:
+	quarto render lernpfad/veranstaltung
 
 # Preview of one file in bausteine/ with the format of its folder, e.g.
 # make preview FILE=bausteine/bcd-bausteine-r/w-ggplot2/folien/folien.qmd
@@ -159,6 +163,7 @@ clean:
 	rm -rf lernpfad/aufgaben/c lernpfad/aufgaben/.quarto
 	rm -rf lernpfad/r-folien/c lernpfad/r-folien/.quarto
 	rm -rf lernpfad/r-folien-alle/c lernpfad/r-folien-alle/.quarto
+	rm -rf lernpfad/veranstaltung/c lernpfad/veranstaltung/.quarto
 	for f in $(RENDER_TARGETS:render-%=lernpfad/%); do \
 		rm -rf $$f/c $$f/.quarto $$f/_bcd-setup.* $$f/*.bib $$f/bcd-style-notes.css \
 			$$f/*_files $$f/index.html $$f/site_libs; \

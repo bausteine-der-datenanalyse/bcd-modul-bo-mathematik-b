@@ -588,7 +588,7 @@ Wolfgang Schäuble in seiner Haushaltsrede im Bundestag: "Man muss daran erinner
 
 ## Exkurs Excel 2/2
 
-![](bilder/Screenshot 2021-10-05 at 11.51.01.png){fig-align="center"}
+![](bilder/excel-fehler.png){fig-align="center"}
 
 - Google-Suche: The Excel error that changed history 
 - <https://de.wikipedia.org/wiki/Kenneth_S._Rogoff>
@@ -695,7 +695,7 @@ ggplot(data = df) +
 
 ## Aufbau der Vorlesung
 
-![](bilder/Screenshot 2021-10-05 at 11.01.19.png){fig-align="center"}
+![](bilder/aufbau-vorlesung.png){fig-align="center"}
 
 ### Inverted Classroom
 
