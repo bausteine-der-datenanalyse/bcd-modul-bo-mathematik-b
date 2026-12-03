@@ -8,3 +8,7 @@ project:
 # Auch das _quarto.yml im Projekt der Studierenden (siehe add in _collection.yml)
 metadata-files:
   - _metadata.yml
+
+# Ergebnisse in _freeze/, außerhalb von c/, das loi-moi vor jedem Rendern leert
+execute:
+  freeze: auto
