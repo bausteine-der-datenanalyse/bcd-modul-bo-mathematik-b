@@ -1,35 +1,26 @@
-lang: de
-
-project: 
+project:
   type: book
   output-dir: ../../__output/lernpfad/r-folien-alle
+  pre-render: _extensions/matthiasbaitsch/loimoi/pre-render.ts
+
+# Die Kapitel, von loi-moi geschrieben
+metadata-files:
+  - c/_chapters.yml
+
+lang: de
+
+# Ergebnisse in _freeze/, außerhalb von c/, das loi-moi vor jedem Rendern leert
+execute:
+  freeze: auto
 
 book:
   title: "Mathematik B - R"
   author: "Matthias Baitsch"
   chapters:
     - index.qmd
-    - c/01-erste-schritte.qmd
-    - c/02-ggplot2.qmd
-    - c/03-einzelne-merkmale.qmd
-    - c/04-kenngroessen.qmd
-    - c/05-dichtekurven-und-normalverteilung.qmd
-    - c/06-zwei-merkmale.qmd
-    - c/07-weitere-geoms-und-plots-aufbereiten.qmd
-    - c/08-grundlagen-r.qmd
-    - c/09-daten-einlesen.qmd
-    - c/10-daten-aufbereiten.qmd
-    - c/11-raeumliche-daten.qmd
-    - c/12-mehrere-datensaetze.qmd 
-    - c/13-tipps-und-tricks.qmd
-    - c/14-rdwd-verwenden.qmd
-    - c/15-viele-modelle.qmd
-    - c/16-zeitreihen.qmd
 
 toc-depth: 3
 number-depth: 2
 
 format:
   tinh-notes-html: default
-
-

@@ -36,7 +36,7 @@
   - [X]  `r-folien`: eigenes Quarto-Projekt `lernpfad/r-folien` (`_collection.yml`; `_metadata.yml` auch als `_quarto.yml` im Zip); Affinity-Dateien der Folien in `_source/`, Rohdaten in `_daten-rohdaten/`.
   - [ ]  Links in Moodle auf die R-Folien anpassen: neue URLs `c/01-erste-schritte/01-erste-schritte.html`, Zips `01-erste-schritte-projekt.zip` (`make check-moodle-links`).
   - [ ]  `veranstaltung` (dort sind die `exclude-patterns` schon auseinandergelaufen, `.graffle`).
-  - [ ]  Ggf. `r-folien-alle` (nur Webfassung, mit `transform`).
+  - [X]  `r-folien-alle`: Rezept `slides-book` (Book, jeder Foliensatz ein Kapitel), `freeze: auto`, `_freeze/` nicht eingecheckt.
 - [ ]  Pfade in `administration/*.bat` aktualisieren: noch ohne `lernpfad/`, `03-prepare-render.bat` bereitet nur
   `folien-r-alle` und `skript` vor, `04-render.bat` rendert nicht alle Projekte (Abgleich mit `Makefile`).
 - [X]  Folien `01-erste-schritte` (`r-folien`): Abstände in der gt-Tabelle viel zu groß. Ähnlich große

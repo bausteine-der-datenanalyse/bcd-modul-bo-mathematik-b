@@ -9,6 +9,7 @@ __snapshot-diff
 *_ipynb
 *_files
 site_libs
+_freeze
 
 # Gerendertes HTML, außer den Seiten für Moodle
 *.html
@@ -29,6 +30,8 @@ lernpfad/*/_brand
 !lernpfad/aufgaben/_brand
 !lernpfad/r-folien/_extensions
 !lernpfad/r-folien/_brand
+!lernpfad/r-folien-alle/_extensions
+!lernpfad/r-folien-alle/_brand
 
 /.quarto/
 **/*.quarto_ipynb

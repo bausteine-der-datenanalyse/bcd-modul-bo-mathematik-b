@@ -49,7 +49,7 @@ _extensions/               Quarto-Extension tinh
 
 ### Bausteine zusammensetzen
 
-Die Inhalte werden nicht in den Projektordnern geschrieben, sondern in den Bausteine-Repos. Jedes Projekt außer `aufgaben` und `r-folien` hat eine `content.yml`. Sie legt fest, welche Bausteine `bausteine/bcd-bausteine-montieren/collect-content.R` in den Ordner `c/` des Projekts kopiert. Quarto rendert anschließend den Inhalt von `c/`.
+Die Inhalte werden nicht in den Projektordnern geschrieben, sondern in den Bausteine-Repos. Jedes Projekt außer `aufgaben`, `r-folien` und `r-folien-alle` hat eine `content.yml`. Sie legt fest, welche Bausteine `bausteine/bcd-bausteine-montieren/collect-content.R` in den Ordner `c/` des Projekts kopiert. Quarto rendert anschließend den Inhalt von `c/`.
 
 ```
 bausteine/*  --collect-content.R + content.yml-->  <projekt>/c/  --quarto render-->  __output/<pfad>
@@ -64,16 +64,16 @@ sind in der [README von bcd-bausteine-montieren](bausteine/bcd-bausteine-montier
 | `lernpfad/statistik-skript` | `m-*/skript` aus `bcd-bausteine-statistik`   | ein Kapitel `NN-name.qmd` je Modul                 |
 | `lernpfad/statistik-folien` | `m-*/folien` aus `bcd-bausteine-statistik`  | `folien/NN-name.qmd` je Modul, Bilder/Daten in `skript/` |
 | `lernpfad/r-folien` (loi-moi) | `w-*/folien` aus `bcd-bausteine-r`         | je Modul ein Ordner `NN-name/` mit Foliensatz und Projekt-Zip |
-| `lernpfad/r-folien-alle`  | `w-*/folien` aus `bcd-bausteine-r`             | alle Foliensätze als Kapitel eines Dokuments       |
+| `lernpfad/r-folien-alle` (loi-moi) | `w-*/folien` aus `bcd-bausteine-r`    | je Modul ein Ordner `NN-name/` mit dem Foliensatz als Kapitel eines Dokuments |
 | `lernpfad/aufgaben` (loi-moi) | `m-*/aufgaben` und `w-*/aufgaben`          | je Blatt ein Ordner `NN-name/` mit Aufgabenblatt, Lösung und Zip |
 | `lernpfad/veranstaltung`  | `*/folien` aus `bausteine/veranstaltung`       | ein Foliensatz `NN-name.qmd` je Ordner, Zips       |
 | `lernpfad/weitere-unterlagen` | `w-schreiben-mit-quarto`, `w-praesentationen-mit-quarto` | Zips zum Herunterladen                   |
 
-`aufgaben` und `r-folien` setzt statt `collect-content.R` die Quarto-Extension [loi-moi](https://github.com/matthiasbaitsch/quarto-loi-moi) zusammen: Die `_collection.yml` nennt das Rezept und die Bausteine je Produkt, der Pre-Render im `_quarto.yml` der Sammlung füllt `c/`. Dafür reicht `quarto render lernpfad/aufgaben` bzw. `quarto render lernpfad/r-folien`. Die PDFs der R-Folien erzeugt `make render-decktape`.
+`aufgaben`, `r-folien` und `r-folien-alle` setzt statt `collect-content.R` die Quarto-Extension [loi-moi](https://github.com/matthiasbaitsch/quarto-loi-moi) zusammen: Die `_collection.yml` nennt das Rezept und die Bausteine je Produkt, der Pre-Render im `_quarto.yml` der Sammlung füllt `c/`. Dafür reicht `quarto render lernpfad/aufgaben`, `quarto render lernpfad/r-folien` bzw. `quarto render lernpfad/r-folien-alle`. Die PDFs der R-Folien erzeugt `make render-decktape`.
 
 ### Quarto-Projekte
 
-Wie im Informatik-Projekt gibt es ein Quarto-Projekt im Hauptordner (`_quarto.yml`, `_brand/`, `_extensions/`). Nur die Books `lernpfad/statistik-skript` und `lernpfad/r-folien-alle`, `lernpfad/weitere-unterlagen` (eigenständige Projekte wie bei den Studierenden) sowie die loi-moi-Sammlungen `lernpfad/aufgaben` und `lernpfad/r-folien` haben ein eigenes `_quarto.yml`. `statistik-skript` und `r-folien-alle` finden Extension und Brand über Symlinks, die `collect-content.R` anlegt, bei `aufgaben` und `r-folien` sind die Symlinks eingecheckt. Die übrigen Projekte haben nur ein `_metadata.yml` (falls nötig), das auch für `c/` gilt. Die Ausgabe landet unter demselben Pfad in `__output`, z. B. `__output/lernpfad/r-folien`.
+Wie im Informatik-Projekt gibt es ein Quarto-Projekt im Hauptordner (`_quarto.yml`, `_brand/`, `_extensions/`). Nur das Book `lernpfad/statistik-skript`, `lernpfad/weitere-unterlagen` (eigenständige Projekte wie bei den Studierenden) sowie die loi-moi-Sammlungen `lernpfad/aufgaben`, `lernpfad/r-folien` und `lernpfad/r-folien-alle` (ein Book) haben ein eigenes `_quarto.yml`. `statistik-skript` findet Extension und Brand über Symlinks, die `collect-content.R` anlegt, bei `aufgaben`, `r-folien` und `r-folien-alle` sind die Symlinks eingecheckt. Die übrigen Projekte haben nur ein `_metadata.yml` (falls nötig), das auch für `c/` gilt. Die Ausgabe landet unter demselben Pfad in `__output`, z. B. `__output/lernpfad/r-folien`.
 
 ### Aussehen
 

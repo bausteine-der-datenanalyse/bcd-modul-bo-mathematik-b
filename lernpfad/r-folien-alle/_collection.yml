@@ -1,0 +1,53 @@
+# Alle R-Folien in einem Book, jeder Foliensatz ein Kapitel; die Produkte wie in r-folien
+recipe: slides-book
+compartment: folien
+
+products:
+  - blocks: [bcd-bausteine-r/w-erste-schritte]
+    product-title: Erste Schritte in R und Positron
+    name: erste-schritte
+  - blocks: [bcd-bausteine-r/w-ggplot2]
+    product-title: Grundlagen von ggplot2
+    name: ggplot2
+  - blocks: [bcd-bausteine-r/w-einzelne-merkmale]
+    product-title: Untersuchung einzelner Merkmale in R
+    name: einzelne-merkmale
+  - blocks: [bcd-bausteine-r/w-kenngroessen]
+    product-title: Kenngrößen und Beschreibung von Verteilungen in R
+    name: kenngroessen
+  - blocks: [bcd-bausteine-r/w-dichtekurven-und-normalverteilung]
+    product-title: Dichtekurven und Normalverteilung
+    name: dichtekurven-und-normalverteilung
+  - blocks: [bcd-bausteine-r/w-zwei-merkmale]
+    product-title: Untersuchung von zwei Merkmalen in R
+    name: zwei-merkmale
+  - blocks: [bcd-bausteine-r/w-weitere-geoms-und-plots-aufbereiten]
+    product-title: Weitere Geoms und Aufbereiten von Plots
+    name: weitere-geoms-und-plots-aufbereiten
+  - blocks: [bcd-bausteine-r/w-grundlagen-r]
+    product-title: Basics der Programmiersprache R
+    name: grundlagen-r
+  - blocks: [bcd-bausteine-r/w-daten-einlesen]
+    product-title: Daten einlesen
+    name: daten-einlesen
+  - blocks: [bcd-bausteine-r/w-daten-aufbereiten]
+    product-title: Daten aufbereiten
+    name: daten-aufbereiten
+  - blocks: [bcd-bausteine-r/w-raeumliche-daten]
+    product-title: Räumliche Daten
+    name: raeumliche-daten
+  - blocks: [bcd-bausteine-r/w-mehrere-datensaetze]
+    product-title: Mehrere Datensätze
+    name: mehrere-datensaetze
+  - blocks: [bcd-bausteine-r/w-tipps-und-tricks]
+    product-title: Tipps und Tricks
+    name: tipps-und-tricks
+  - blocks: [bcd-bausteine-r/w-rdwd-verwenden]
+    product-title: Das Paket rdwd verwenden
+    name: rdwd-verwenden
+  - blocks: [bcd-bausteine-r/w-viele-modelle]
+    product-title: Lineare Trends für viele Datensätze
+    name: viele-modelle
+  - blocks: [bcd-bausteine-r/w-zeitreihen]
+    product-title: Arbeiten mit Zeitreihen
+    name: zeitreihen
