@@ -1,0 +1,20 @@
+project:
+  type: default
+  output-dir: ../../__output/lernpfad/statistik-folien
+  pre-render: _extensions/matthiasbaitsch/loimoi/pre-render.ts
+  render:
+    - c/**/*.qmd
+
+lang: de
+subtitle: "Mathematik B"
+author: "Matthias Baitsch"
+
+# Ergebnisse in _freeze/, außerhalb von c/, das loi-moi vor jedem Rendern leert
+execute:
+  echo: false
+  freeze: auto
+
+format:
+  tinh-slides-typst: default
+
+bibliography: ../../bausteine/bcd-bausteine-statistik/bcd-bausteine-statistik.bib

@@ -3,6 +3,5 @@ lang: de
 project:
   output-dir: __output
   render:
-    - lernpfad/statistik-folien/
     # Only for make preview (Quarto renders no file outside this list)
     - bausteine/veranstaltung/

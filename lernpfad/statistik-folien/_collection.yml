@@ -1,0 +1,13 @@
+recipe: slides
+subfolder: folien
+link-format: pdf
+each-item:
+  name: "${title-slug}"
+  full-title: "${title}" # Folien ohne den Titel des Teils
+
+items:
+  - bcd-bausteine-statistik/m-statistische-daten
+  - bcd-bausteine-statistik/m-einzelne-merkmale
+  - bcd-bausteine-statistik/m-kenngroessen
+  - bcd-bausteine-statistik/m-dichtekurven-und-normalverteilung
+  - bcd-bausteine-statistik/m-zwei-merkmale

@@ -3,19 +3,18 @@ DECKTAPE_ARGS ?=
 
 DECKTAPE_DIRS = lernpfad/r-folien/c
 
-# Aufgaben and R slides: one folder per product (loi-moi), those with PDFs in __output
+# Aufgaben, R and statistics slides: one folder per item (loi-moi), those with PDFs in __output
 SNAPSHOT_DIRS = $(sort $(patsubst __output/%/,%,$(dir $(wildcard __output/lernpfad/aufgaben/c/*/*.pdf \
-                                                                  __output/lernpfad/r-folien/c/*/*.pdf)))) \
-                lernpfad/statistik-folien/c/folien \
+                                                                  __output/lernpfad/r-folien/c/*/*.pdf \
+                                                                  __output/lernpfad/statistik-folien/c/*/*.pdf)))) \
                 lernpfad/statistik-skript
 
-RENDER_TARGETS = render-statistik-folien \
-                 render-weitere-unterlagen
+RENDER_TARGETS = render-weitere-unterlagen
 
 publish: render render-decktape
 
-render: render-aufgaben render-r-folien render-r-folien-alle render-statistik-skript render-veranstaltung \
-        $(RENDER_TARGETS) write-teacher-link-pages
+render: render-aufgaben render-r-folien render-r-folien-alle render-statistik-folien render-statistik-skript \
+        render-veranstaltung $(RENDER_TARGETS) write-teacher-link-pages
 
 # Own project, loi-moi prepares c/ from bausteine/*/*/aufgaben as pre-render
 render-aufgaben:
@@ -28,6 +27,10 @@ render-r-folien:
 # Own project (book), loi-moi prepares c/ from bausteine/bcd-bausteine-r/*/folien as pre-render
 render-r-folien-alle:
 	quarto render lernpfad/r-folien-alle
+
+# Own project, loi-moi prepares c/ from bausteine/bcd-bausteine-statistik/*/folien as pre-render
+render-statistik-folien:
+	quarto render lernpfad/statistik-folien
 
 # Own project (book), loi-moi prepares c/ from bausteine/bcd-bausteine-statistik/*/skript as pre-render
 render-statistik-skript:
@@ -166,6 +169,7 @@ clean:
 	rm -rf lernpfad/aufgaben/c lernpfad/aufgaben/.quarto
 	rm -rf lernpfad/r-folien/c lernpfad/r-folien/.quarto
 	rm -rf lernpfad/r-folien-alle/c lernpfad/r-folien-alle/.quarto
+	rm -rf lernpfad/statistik-folien/c lernpfad/statistik-folien/.quarto
 	rm -rf lernpfad/statistik-skript/c lernpfad/statistik-skript/.quarto
 	rm -rf lernpfad/veranstaltung/c lernpfad/veranstaltung/.quarto
 	for f in $(RENDER_TARGETS:render-%=lernpfad/%); do \
