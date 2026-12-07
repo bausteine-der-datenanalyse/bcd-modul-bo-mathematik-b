@@ -1,6 +1,7 @@
 recipe: slides-with-project
-compartment: folien
-name: "${block-folder}"
+subfolder: folien
+each-item:
+  name: "${block-folder}"
 parameters:
   add:
     - folien.code-workspace: "${name}.code-workspace"
@@ -12,5 +13,5 @@ parameters:
   links:
     Projekt zu den Folien: "${project-files}"
 
-products:
-  - blocks: [veranstaltung/einfuehrung]
+items:
+  - veranstaltung/einfuehrung

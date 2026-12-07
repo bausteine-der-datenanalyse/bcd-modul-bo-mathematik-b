@@ -1,5 +1,5 @@
 recipe: slides-with-project
-compartment: folien
+subfolder: folien
 parameters:
   add:
     - folien.code-workspace: "${name}.code-workspace"
@@ -13,7 +13,7 @@ parameters:
     Projekt zu den Folien: "${project-files}"
     Folien als PDF: "${base-name}.pdf"
 
-products:
+items:
   - blocks: [bcd-bausteine-r/w-erste-schritte]
     name: erste-schritte
   - blocks: [bcd-bausteine-r/w-ggplot2]

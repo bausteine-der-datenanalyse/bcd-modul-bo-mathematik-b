@@ -1,25 +1,26 @@
-name: "${title-slug}"
-full-title: "${product-title}" # Blätter ohne den Titel der Gruppe
+each-item:
+  name: "${title-slug}"
+  full-title: "${title}" # Blätter ohne den Titel des Teils
 recipe: exercises-with-project
 parameters:
   add:
     - /_templates/exercises/_quarto.yml
     - /_templates/exercises/exercises.code-workspace: "${name}-${exercises}.code-workspace"
 
-products:
+items:
   - blocks: [bcd-bausteine-r/w-erste-schritte]
-    product-title: Erste Schritte
-  - blocks: [bcd-bausteine-statistik/m-statistische-daten]
-  - blocks: [bcd-bausteine-r/w-ggplot2]
+    title: Erste Schritte
+  - bcd-bausteine-statistik/m-statistische-daten
+  - bcd-bausteine-r/w-ggplot2
   - blocks: [bcd-bausteine-statistik/m-einzelne-merkmale, bcd-bausteine-r/w-einzelne-merkmale]
   - blocks: [bcd-bausteine-statistik/m-kenngroessen, bcd-bausteine-r/w-kenngroessen]
   - blocks: [bcd-bausteine-statistik/m-dichtekurven-und-normalverteilung, bcd-bausteine-r/w-dichtekurven-und-normalverteilung]
   - blocks: [bcd-bausteine-statistik/m-zwei-merkmale, bcd-bausteine-r/w-zwei-merkmale]
   - blocks: [bcd-bausteine-r/w-weitere-geoms-und-plots-aufbereiten]
-    product-title: Plots aufbereiten
+    title: Plots aufbereiten
   - blocks: [bcd-bausteine-r/w-grundlagen-r]
-    product-title: Grundlagen R
+    title: Grundlagen R
   - blocks: [bcd-bausteine-r/w-daten-aufbereiten]
-    product-title: Daten einlesen und aufbereiten
-  - blocks: [bcd-bausteine-r/w-sprachmodelle]
-  - blocks: [bcd-bausteine-r/w-raeumliche-daten]
+    title: Daten einlesen und aufbereiten
+  - bcd-bausteine-r/w-sprachmodelle
+  - bcd-bausteine-r/w-raeumliche-daten

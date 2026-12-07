@@ -1,8 +1,8 @@
-# Alle R-Folien in einem Book, jeder Foliensatz ein Kapitel; die Produkte wie in r-folien
+# Alle R-Folien in einem Book, jeder Foliensatz ein Kapitel; die Einträge wie in r-folien
 recipe: slides-book
-compartment: folien
+subfolder: folien
 
-products:
+items:
   - blocks: [bcd-bausteine-r/w-erste-schritte]
     name: erste-schritte
   - blocks: [bcd-bausteine-r/w-ggplot2]
