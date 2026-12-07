@@ -9,12 +9,12 @@ SNAPSHOT_DIRS = $(sort $(patsubst __output/%/,%,$(dir $(wildcard __output/lernpf
                                                                   __output/lernpfad/statistik-folien/c/*/*.pdf)))) \
                 lernpfad/statistik-skript
 
-RENDER_TARGETS = render-weitere-unterlagen
+WEITERE_UNTERLAGEN = __output/lernpfad/weitere-unterlagen/c
 
 publish: render render-decktape
 
 render: render-aufgaben render-r-folien render-r-folien-alle render-statistik-folien render-statistik-skript \
-        render-veranstaltung $(RENDER_TARGETS) write-teacher-link-pages
+        render-veranstaltung render-weitere-unterlagen write-teacher-link-pages
 
 # Own project, loi-moi prepares c/ from bausteine/*/*/aufgaben as pre-render
 render-aufgaben:
@@ -40,6 +40,26 @@ render-statistik-skript:
 render-veranstaltung:
 	quarto render lernpfad/veranstaltung
 
+# Zips to download, each with one folder: the student projects Schreiben and Präsentationen mit Quarto from
+# bcd-bausteine-r and the Mathematica app on density curves (linked from its notes and slides). Files listed one by
+# one, since the CI of bcd-bausteine-r renders the building blocks in place
+render-weitere-unterlagen:
+	rm -rf $(WEITERE_UNTERLAGEN) && mkdir -p $(WEITERE_UNTERLAGEN)
+	tmp=$$(mktemp -d) && \
+	s=bausteine/bcd-bausteine-r/w-schreiben-mit-quarto && mkdir $$tmp/schreiben-mit-quarto && \
+	cp -R $$s/schreiben-mit-quarto.qmd $$s/bibliographie.bib $$s/schreiben-mit-quarto.code-workspace $$s/bilder \
+		$$tmp/schreiben-mit-quarto && \
+	p=bausteine/bcd-bausteine-r/w-praesentationen-mit-quarto && mkdir $$tmp/praesentationen-mit-quarto && \
+	cp -R $$p/praesentationen-mit-quarto.qmd $$p/praesentationen-mit-quarto.code-workspace $$p/bilder $$p/daten \
+		$$tmp/praesentationen-mit-quarto && \
+	mkdir $$tmp/kern-dichteschaetzer-app && \
+	cp bausteine/bcd-bausteine-statistik/m-dichtekurven-und-normalverteilung/app/kern-dichteschaetzer-app.nb \
+		$$tmp/kern-dichteschaetzer-app && \
+	for d in schreiben-mit-quarto praesentationen-mit-quarto kern-dichteschaetzer-app; do \
+		(cd $$tmp && zip -qr $(CURDIR)/$(WEITERE_UNTERLAGEN)/$$d.zip $$d -x '*/.*') || exit 1; \
+	done; \
+	rm -rf $$tmp
+
 # Preview of one file in bausteine/ with the format of its folder, e.g.
 # make preview FILE=bausteine/bcd-bausteine-r/w-ggplot2/folien/folien.qmd
 # The submodules are Quarto projects of their own with tinh; R slides as revealjs, statistics slides as Typst.
@@ -57,10 +77,6 @@ preview:
 # Teacher link pages of loi-moi (links.html, links-site.html in lernpfad/), not published
 write-teacher-link-pages:
 	quarto run _extensions/matthiasbaitsch/loimoi/write-teacher-link-pages.ts lernpfad
-
-$(RENDER_TARGETS): render-%:
-	cd lernpfad/$* && ../../bausteine/bcd-bausteine-montieren/collect-content.R
-	quarto render lernpfad/$* --quiet
 
 render-decktape:
 	for d in $(DECKTAPE_DIRS); do \
@@ -172,7 +188,3 @@ clean:
 	rm -rf lernpfad/statistik-folien/c lernpfad/statistik-folien/.quarto
 	rm -rf lernpfad/statistik-skript/c lernpfad/statistik-skript/.quarto
 	rm -rf lernpfad/veranstaltung/c lernpfad/veranstaltung/.quarto
-	for f in $(RENDER_TARGETS:render-%=lernpfad/%); do \
-		rm -rf $$f/c $$f/.quarto $$f/_bcd-setup.* $$f/*.bib $$f/bcd-style-notes.css \
-			$$f/*_files $$f/index.html $$f/site_libs; \
-	done

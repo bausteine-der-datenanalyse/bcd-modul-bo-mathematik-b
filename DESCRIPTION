@@ -9,7 +9,6 @@ Depends:
 Imports:
     gt,
     sf,
-    zip,
     ineq,
     rdwd,
     purrr,

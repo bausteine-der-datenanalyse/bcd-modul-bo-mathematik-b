@@ -74,23 +74,15 @@ git pull
 git submodule update --remote
 ```
 
-2. Rendern mit `make render` (alles) oder `make render-<ordner>` (einzeln, z. B. `make render-statistik-skript`). Jedes Target setzt zuerst mit `collect-content.R` die Inhalte aus den Bausteinen zusammen (füllt den Ordner `c/`) und ruft dann Quarto auf. Ausnahme sind `aufgaben`, `r-folien` und `r-folien-alle`: Dort setzt die Extension loi-moi die Inhalte beim Rendern selbst zusammen, `quarto render` genügt. Die PDFs der R-Folien erzeugt `make render-decktape`. Ohne `make` beides von Hand, z. B.:
-
-```bash
-cd lernpfad/statistik-skript
-../../bausteine/bcd-bausteine-montieren/collect-content.R
-cd ../..
-```
-
-Danach Quarto ausführen:
+2. Rendern mit `make render` (alles) oder `make render-<sammlung>` (einzeln, z. B. `make render-statistik-skript`). Die Extension loi-moi setzt die Inhalte aus den Bausteinen beim Rendern selbst zusammen (füllt den Ordner `c/` der Sammlung), daher genügt auch `quarto render`. Die PDFs der R-Folien erzeugt `make render-decktape`, die Zips von `weitere-unterlagen` `make render-weitere-unterlagen`. Ohne `make`:
 
 ```bash
 quarto render lernpfad/statistik-skript
+quarto render lernpfad/statistik-folien
 quarto render lernpfad/aufgaben
 quarto render lernpfad/veranstaltung
 quarto render lernpfad/r-folien
 quarto render lernpfad/r-folien-alle
-quarto render lernpfad/weitere-unterlagen
 ```
 
 Die Ausgabe landet unter demselben Pfad in `__output`, z. B. `__output/lernpfad/aufgaben`.

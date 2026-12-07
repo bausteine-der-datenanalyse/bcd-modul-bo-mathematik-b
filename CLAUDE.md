@@ -15,14 +15,14 @@ auf `main`. Sieben Teile in `lernpfad/` (wie im Informatik-Projekt), benannt nac
 - `lernpfad/r-folien` – R-Folien, einzeln und als Zip
 - `lernpfad/r-folien-alle` – Gesamtfassung der R-Folien (HTML)
 - `lernpfad/veranstaltung` – Folien, die nur zu dieser Veranstaltung gehören (Einführung, …), einzeln und als Zip
-- `lernpfad/weitere-unterlagen` – sonstiges Material
+- `weitere-unterlagen` – drei Zips zum Herunterladen (Schreiben und Präsentieren mit Quarto, Mathematica-App zu Dichtekurven), kein Ordner in `lernpfad/`: `make render-weitere-unterlagen` packt die Dateien direkt aus den Bausteinen nach `__output/lernpfad/weitere-unterlagen/c/`
 
-Aufbau wie im Informatik-Projekt: Ein Quarto-Projekt im Hauptordner (`_quarto.yml`, `_brand/`, `_extensions/`), nur `weitere-unterlagen` (eigenständiges Projekt wie bei den Studierenden, nur `output-dir`) sowie die loi-moi-Sammlungen `aufgaben`, `r-folien`, `r-folien-alle` (ein Book), `statistik-folien`, `statistik-skript` (ein Book) und `veranstaltung` haben ein eigenes `_quarto.yml`. Die übrigen Ordner haben höchstens ein `_metadata.yml` (gilt auch für `c/`). Grundsatz: Einstellungen in den Projektordner, Symlinks nur wo nötig, so wenig Inhalt in den yml-Dateien wie möglich.
+Im Hauptordner liegen `_brand/`, `_extensions/` und ein `_quarto.yml`, das nur noch für `make preview` (Dateien in `bausteine/veranstaltung`) gebraucht wird. Jede Sammlung in `lernpfad/` ist ein eigenes Quarto-Projekt (loi-moi, siehe unten), `r-folien-alle` und `statistik-skript` als Book. Grundsatz: Einstellungen in den Projektordner, Symlinks nur wo nötig, so wenig Inhalt in den yml-Dateien wie möglich.
 
 - Quarto liest bei jedem Aufruf alle Dateien des Projekts ein, auch beim Rendern eines Unterordners. Daher
-  beschränkt `project.render` im Haupt-`_quarto.yml` das Projekt auf die Ordner ohne eigenes `_quarto.yml` – sonst scheitert es
+  beschränkt `project.render` im Haupt-`_quarto.yml` das Projekt auf `bausteine/veranstaltung/` – sonst scheitert es
   an `bausteine/` und `statistik-skript/c/` (Include `_bcd-setup.qmd`).
-- Bei `aufgaben`, `r-folien`, `r-folien-alle`, `statistik-folien`, `statistik-skript` und `veranstaltung` sind die Symlinks auf Extension und Brand eingecheckt (Ausnahmen im `.gitignore`), bei `r-folien`, `r-folien-alle` und `statistik-folien` auch `_bcd-setup.R`, bei `statistik-skript` `_bcd-setup.R` und `_bcd-setup.qmd`.
+- In allen Sammlungen sind die Symlinks auf Extension und Brand eingecheckt, bei `r-folien`, `r-folien-alle` und `statistik-folien` auch `_bcd-setup.R`, bei `statistik-skript` `_bcd-setup.R` und `_bcd-setup.qmd`.
 - Gerendert wird immer über das Makefile.
 
 Die Ausgabe landet unter demselben Pfad in `__output` (z. B. `__output/lernpfad/r-folien`), die URLs auf GitHub
@@ -33,30 +33,17 @@ nicht im Repo. Hintergrund und offene Schritte in `todo-umstellung-aufbau.md`.
 
 ## Bausteine-Architektur (wichtig!)
 
-Inhalte werden nicht direkt in den Projektordnern geschrieben, sondern aus drei externen
-"Bausteine"-Repos zusammengesetzt, die als Git-Submodule unter `bausteine/` eingebunden sind
-(`bcd-bausteine-statistik`, `bcd-bausteine-montieren`, `bcd-bausteine-r`).
+Inhalte werden nicht in den Sammlungen geschrieben, sondern in den "Bausteine"-Repos, die als Git-Submodule unter `bausteine/` eingebunden sind (`bcd-bausteine-statistik`, `bcd-bausteine-r`). loi-moi setzt sie beim Rendern zusammen (siehe unten).
 
-Jedes Quarto-Projekt außer `aufgaben`, `r-folien`, `r-folien-alle`, `statistik-folien`, `statistik-skript` und `veranstaltung` (loi-moi, siehe unten) hat eine `content.yml`, die als Job-Pipeline für `bausteine/bcd-bausteine-montieren/collect-content.R` dient: Sie kopiert/transformiert Dateien aus den Bausteine-Repos in einen lokalen Zielordner, standardmäßig `c/` (siehe `target-folder` in `content.yml`).
-
-Aufgerufen wird `collect-content.R` nur über das Makefile: Jedes Target `render-<ordner>` führt es im Projektordner aus und ruft dann `quarto render` auf. Kein `pre-render` in den `_quarto.yml` (außer bei loi-moi).
-
-**`c/` (bzw. der in `target-folder` angegebene Ordner) wird bei jedem Lauf von
-`collect-content.R` geleert und neu befüllt – niemals direkt darin editieren.** Inhaltliche
-Änderungen gehören entweder in die Quelle im jeweiligen `bausteine/*`-Submodul oder in die
-`content.yml`, die den Kopiervorgang steuert.
+**`c/` jeder Sammlung wird bei jedem Rendern von loi-moi geleert und neu befüllt – niemals direkt darin editieren.** Inhaltliche Änderungen gehören in die Quelle im jeweiligen `bausteine/*`-Submodul, Auswahl und Reihenfolge in die `_collection.yml` der Sammlung.
 
 Was nur zu dieser Veranstaltung gehört (Einführung, …), liegt in `bausteine/veranstaltung` (normaler Ordner, kein
 Submodul), aufgebaut wie die BCD-Bausteine: `einfuehrung/folien/` mit `folien.qmd`, `folien.code-workspace`,
 `bilder/`, `daten/`, `skripte/`. `lernpfad/` enthält damit nur noch, was zusammensetzt.
 
-Pfade in `content.yml` (`parts`, `deploy-folder`, `${project-folder}`) sind relativ zum Repo-Root, einfache
-Dateinamen bei `copy` (z. B. `_metadata.yml`) relativ zum Projektordner. Der `copy`-Job kopiert Ordner
-**nicht rekursiv**, nur die Dateien direkt darin.
+## loi-moi (alle Sammlungen in `lernpfad/`)
 
-## loi-moi (`aufgaben`, `r-folien`, `r-folien-alle`, `statistik-folien`, `statistik-skript`, `veranstaltung`)
-
-`lernpfad/aufgaben`, `lernpfad/r-folien`, `lernpfad/r-folien-alle`, `lernpfad/statistik-folien`, `lernpfad/statistik-skript` und `lernpfad/veranstaltung` werden statt mit `collect-content.R` mit der Extension loi-moi zusammengesetzt (Repo `matthiasbaitsch/quarto-loi-moi`, lokal `~/sciebo/lehrveranstaltungen/quarto-loi-moi`, hier unter `_extensions/matthiasbaitsch/loimoi`). Der Pre-Render im `_quarto.yml` der Sammlung legt laut `_collection.yml` (Rezept, `products` mit den Bausteinen) je Produkt einen Ordner `c/NN-name/` an. Gerendert wird mit `quarto render lernpfad/<sammlung>` (`make render-aufgaben`, `make render-r-folien`, `make render-r-folien-alle`, `make render-statistik-folien`, `make render-statistik-skript`, `make render-veranstaltung`).
+`lernpfad/aufgaben`, `lernpfad/r-folien`, `lernpfad/r-folien-alle`, `lernpfad/statistik-folien`, `lernpfad/statistik-skript` und `lernpfad/veranstaltung` werden mit der Extension loi-moi zusammengesetzt (Repo `matthiasbaitsch/quarto-loi-moi`, lokal `~/sciebo/lehrveranstaltungen/quarto-loi-moi`, hier unter `_extensions/matthiasbaitsch/loimoi`). Der Pre-Render im `_quarto.yml` der Sammlung legt laut `_collection.yml` (Rezept, `products` mit den Bausteinen) je Produkt einen Ordner `c/NN-name/` an. Gerendert wird mit `quarto render lernpfad/<sammlung>` (`make render-aufgaben`, `make render-r-folien`, `make render-r-folien-alle`, `make render-statistik-folien`, `make render-statistik-skript`, `make render-veranstaltung`).
 
 - `aufgaben`: Rezept `exercises-with-project` (Aufgabenblatt, Lösung, Vorschau, Zip).
 - `r-folien`: Rezept `slides-with-project`, je Foliensatz HTML und `NN-name-projekt.zip`. Was ins Zip kommt, steht unter `add` in `_collection.yml` (`./` relativ zur Sammlung, `/` relativ zu `bausteine/`). Das PDF erzeugt `make render-decktape`. Mit `freeze: auto` liegen die Ergebnisse in `_freeze/`.
@@ -85,14 +72,13 @@ Schritte in `todo-quarto-extension-2.md` (löst `hsbo-maba` ab).
 - `statistik-skript` nutzt `tinh-notes-html`/`tinh-notes-pdf` (ebenfalls mit HSBO-Brand), `aufgaben` nutzt
   `tinh-assignments-html`/`tinh-assignments-typst`. Darin stecken CSS, LaTeX-Präambel und die Befehle
   (`neuerbegriff`, `ja`, `nein`, Umgebung `beispiel`), früher `bcd-style-notes.css` und `_bcd-setup.tex`.
-- `r-folien-alle` nutzt ebenfalls `tinh-notes-html` (PDF vorerst weggelassen), `weitere-unterlagen` nutzt die Extension nicht.
+- `r-folien-alle` nutzt ebenfalls `tinh-notes-html` (PDF vorerst weggelassen).
 
 ## Befehle
 
 ```bash
-make render           # rendert alle Projekte (render-<ordner>, z. B. render-r-folien, render-aufgaben, …),
-                      # jeweils erst collect-content.R (füllt c/, legt Symlinks an), dann quarto render;
-                      # loi-moi-Sammlungen nur quarto render (loi-moi als Pre-Render)
+make render           # rendert alle Sammlungen (render-<sammlung>, z. B. render-r-folien, render-aufgaben, …)
+                      # mit quarto render (loi-moi als Pre-Render), packt die Zips von weitere-unterlagen
 make render-decktape   # Folien (r-folien) per decktape als PDF
 make preview FILE=bausteine/…/folien/folien.qmd  # Vorschau einer Datei in bausteine/ im Format ihres Ordners
                       # (in VS Code Cmd+Shift+B, .vscode/tasks.json)

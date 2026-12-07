@@ -15,26 +15,8 @@ _freeze
 *.html
 !moodle/*.html
 
-# Von collect-content.R befüllt (siehe content.yml)
+# Von loi-moi beim Rendern jeder Sammlung befüllt (Pre-Render)
 lernpfad/*/c
-
-# Symlinks auf Extension und Brand im Hauptordner (legt collect-content.R laut content.yml an)
-lernpfad/*/_extensions
-lernpfad/*/_brand
-
-# Aufgaben und R-Folien (loi-moi): eigene Quarto-Projekte, Symlinks eingecheckt
-!lernpfad/aufgaben/_extensions
-!lernpfad/aufgaben/_brand
-!lernpfad/r-folien/_extensions
-!lernpfad/r-folien/_brand
-!lernpfad/r-folien-alle/_extensions
-!lernpfad/r-folien-alle/_brand
-!lernpfad/statistik-folien/_extensions
-!lernpfad/statistik-folien/_brand
-!lernpfad/statistik-skript/_extensions
-!lernpfad/statistik-skript/_brand
-!lernpfad/veranstaltung/_extensions
-!lernpfad/veranstaltung/_brand
 
 /.quarto/
 **/*.quarto_ipynb
