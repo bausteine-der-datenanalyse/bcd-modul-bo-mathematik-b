@@ -14,4 +14,3 @@ parameters:
 
 products:
   - blocks: [veranstaltung/einfuehrung]
-    product-title: Mathematik B
