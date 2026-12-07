@@ -38,6 +38,9 @@
   - [X]  `veranstaltung`: Rezept `slides-with-project`; Affinity-/OmniGraffle-Dateien in `_source/`, Screenshots ohne Leerzeichen umbenannt.
   - [ ]  Links in Moodle auf die Einführung anpassen: neue URLs `c/01-einfuehrung/01-einfuehrung.html`, Zip `01-einfuehrung-projekt.zip` (`make check-moodle-links`).
   - [X]  `r-folien-alle`: Rezept `slides-book` (Book, jeder Foliensatz ein Kapitel), `freeze: auto`, `_freeze/` nicht eingecheckt.
+- [X]  `statistik-skript` mit loi-moi (Rezept `notes`, Book): Kapitelüberschrift als `block-title`, Teil als `group-title` im `_about.yml` der `m-*`-Bausteine statt `#` in `skript.qmd`; `_bcd-setup.R` und `_bcd-setup.qmd` als Symlinks; Originale in `00-bilder/_orig/`, Affinity-Dateien in `skript/_source/`.
+  - [ ]  Links in Moodle auf Kapitel des Skripts anpassen: neue URLs `c/01-m-statistische-daten/01-m-statistische-daten.html` (`make check-moodle-links`).
+- [X]  Titel aller Bausteine (`m-*`, `w-*`, `veranstaltung/einfuehrung`) als `block-title` im `_about.yml`; `product-title` in `_collection.yml` nur noch für vier Aufgabenblätter, die anders heißen als die Folien.
 - [ ]  Pfade in `administration/*.bat` aktualisieren: noch ohne `lernpfad/`, `03-prepare-render.bat` bereitet nur
   `folien-r-alle` und `skript` vor, `04-render.bat` rendert nicht alle Projekte (Abgleich mit `Makefile`).
 - [X]  Folien `01-erste-schritte` (`r-folien`): Abstände in der gt-Tabelle viel zu groß. Ähnlich große
