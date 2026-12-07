@@ -21,4 +21,5 @@ products:
     product-title: Grundlagen R
   - blocks: [bcd-bausteine-r/w-daten-aufbereiten]
     product-title: Daten einlesen und aufbereiten
+  - blocks: [bcd-bausteine-r/w-sprachmodelle]
   - blocks: [bcd-bausteine-r/w-raeumliche-daten]
