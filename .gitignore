@@ -17,9 +17,6 @@ _freeze
 
 # Von collect-content.R befüllt (siehe content.yml)
 lernpfad/*/c
-lernpfad/statistik-skript/_bcd-setup.*
-lernpfad/statistik-skript/*.bib
-lernpfad/statistik-skript/bcd-style-notes.css
 
 # Symlinks auf Extension und Brand im Hauptordner (legt collect-content.R laut content.yml an)
 lernpfad/*/_extensions
@@ -32,6 +29,8 @@ lernpfad/*/_brand
 !lernpfad/r-folien/_brand
 !lernpfad/r-folien-alle/_extensions
 !lernpfad/r-folien-alle/_brand
+!lernpfad/statistik-skript/_extensions
+!lernpfad/statistik-skript/_brand
 !lernpfad/veranstaltung/_extensions
 !lernpfad/veranstaltung/_brand
 

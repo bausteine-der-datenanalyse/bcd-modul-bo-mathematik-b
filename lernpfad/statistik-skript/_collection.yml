@@ -1,0 +1,17 @@
+recipe: notes
+compartment: skript
+name: "${block-folder}"
+
+products:
+  - blocks: [bcd-bausteine-statistik/m-statistische-daten]
+  - blocks: [bcd-bausteine-statistik/m-einzelne-merkmale]
+  - blocks: [bcd-bausteine-statistik/m-kenngroessen]
+  - blocks: [bcd-bausteine-statistik/m-dichtekurven-und-normalverteilung]
+  - blocks: [bcd-bausteine-statistik/m-zwei-merkmale]
+  - blocks: [bcd-bausteine-statistik/m-grundbegriffe-wahrscheinlichkeitsrechnung]
+  - blocks: [bcd-bausteine-statistik/m-wahrscheinlichkeit]
+  - blocks: [bcd-bausteine-statistik/m-kombinatorik]
+  - blocks: [bcd-bausteine-statistik/m-rechnen-mit-wahrscheinlichkeiten]
+  - blocks: [bcd-bausteine-statistik/m-zufallsvariablen]
+  - blocks: [bcd-bausteine-statistik/m-zuverlaessigkeit-von-tragwerken]
+  - blocks: [bcd-bausteine-statistik/m-schliessende-statistik]
