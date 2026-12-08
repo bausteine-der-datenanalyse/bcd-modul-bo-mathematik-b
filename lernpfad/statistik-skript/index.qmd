@@ -14,7 +14,7 @@ Das vorliegende Skript zum Modul "Mathematik B -- Statistik und Datenanalyse" fa
 
 In der Mathematik ist Statistik ein Teilgebiet der Stochastik, eine Disziplin, die sich im weitesten Sinne mit zufälligen Vorgängen befasst und dabei die Gebiete Statistik und Wahrscheinlichkeitstheorie (siehe @fig-stochastik) umfasst. 
 
-![Statistik als Teilgebiet der Stochastik](00-bilder/stochastik.svg){
+![Statistik als Teilgebiet der Stochastik](bilder/stochastik.svg){
     #fig-stochastik width=80%
 }
 
@@ -38,13 +38,13 @@ Datenanalyse (*Data Analysis*) beschreibt die Aufgabe, konkrete, digital vorlieg
 
 ::: {#fig-anwendungen layout-ncol=2}
 
-![Straßenverkehr in Vietnam](00-bilder/a_verkehr.jpg){#fig-anwendungen-verkehrsplanung}
+![Straßenverkehr in Vietnam](bilder/a_verkehr.jpg){#fig-anwendungen-verkehrsplanung}
 
-![Überflutete Straße bei Starkregen](00-bilder/a_ueberflutung.jpeg){#fig-anwendungen-hochwasser}
+![Überflutete Straße bei Starkregen](bilder/a_ueberflutung.jpeg){#fig-anwendungen-hochwasser}
 
-![Versagen einer Konstruktion](00-bilder/a_strommast.jpeg){#fig-anwendungen-strommasten}
+![Versagen einer Konstruktion](bilder/a_strommast.jpeg){#fig-anwendungen-strommasten}
 
-![Auswertung einer Versuchsreihe](00-bilder/a_beton.svg){#fig-anwendungen-versuche}
+![Auswertung einer Versuchsreihe](bilder/a_beton.svg){#fig-anwendungen-versuche}
 
 Anwendungsfelder statistischer Methoden
 :::
@@ -95,7 +95,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 df = pd.read_csv(
-    "01-daten/6342800.day",
+    "daten/6342800.day",
     sep=";",
     comment="#",
     encoding="windows-1252",
@@ -132,7 +132,7 @@ plt.show()
 #| code-line-numbers: true
 library(tidyverse)
 
-df <- read_delim("01-daten/6342800.day", delim = ";", comment = "#", trim_ws = TRUE) |>
+df <- read_delim("daten/6342800.day", delim = ";", comment = "#", trim_ws = TRUE) |>
   mutate(monat = month(`YYYY-MM-DD`, label = TRUE)) |>
   group_by(monat) |>
   summarise(mittelwert = mean(Original), min = min(Original), max = max(Original))

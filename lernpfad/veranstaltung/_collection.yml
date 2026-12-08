@@ -1,5 +1,6 @@
 recipe: slides-with-project
 subfolder: folien
+copy-folders: [daten, bilder, skripte] # bilder: ggsave writes into it
 each-item:
   name: "${block-folder}"
 parameters:

@@ -48,7 +48,7 @@ Submodul), aufgebaut wie die BCD-Bausteine: `einfuehrung/folien/` mit `folien.qm
 - `aufgaben`: Rezept `exercises-with-project` (Aufgabenblatt, Lösung, Vorschau, Zip).
 - `r-folien`: Rezept `slides-with-project`, je Foliensatz HTML und `NN-name-projekt.zip`. Was ins Zip kommt, steht unter `add` in `_collection.yml` (`./` relativ zur Sammlung, `/` relativ zu `bausteine/`). Das PDF erzeugt `make render-decktape`. Mit `freeze: auto` liegen die Ergebnisse in `_freeze/`.
 - `r-folien-alle`: Rezept `slides-book`, ein Book mit jedem Foliensatz als Kapitel (Produkte wie in `r-folien`, Produkttitel als Kapiteltitel, Überschriften eine Ebene tiefer, Pausen entfernt). Die Kapitelliste schreibt loi-moi nach `c/_chapters.yml` (per `metadata-files` im `_quarto.yml`), mit `freeze: auto` liegen die Ergebnisse in `_freeze/`.
-- `statistik-folien`: Rezept `slides`, je `m-*`-Baustein ein PDF (Typst). Die Folien nutzen Bilder und Daten des Skripts über Symlinks in `folien/` (`00-bilder → ../skript/00-bilder`, `01-daten → ../skript/01-daten`); loi-moi folgt ihnen und kopiert den Inhalt. `_bcd-setup.R` findet `rprojroot::has_file` über den Symlink in der Sammlung. Mit `freeze: auto` liegen die Ergebnisse in `_freeze/`.
+- `statistik-folien`: Rezept `slides`, je `m-*`-Baustein ein PDF (Typst). Die Folien nutzen Bilder und Daten des Skripts über Symlinks in `folien/` (`bilder → ../skript/bilder`, `daten → ../skript/daten`); loi-moi folgt ihnen und kopiert den Inhalt. `_bcd-setup.R` findet `rprojroot::has_file` über den Symlink in der Sammlung. Mit `freeze: auto` liegen die Ergebnisse in `_freeze/`.
 - `statistik-skript`: Rezept `notes`, ein Book mit dem Skript jedes `m-*`-Bausteins als Kapitel; Kapitelüberschrift aus dem Titel des Bausteins, die Teile aus dessen `group-title`, `index.qmd` und `literatur.qmd` aus der Sammlung. `bibliography` zeigt direkt in `bcd-bausteine-statistik`. Mit `freeze: auto` liegen die Ergebnisse in `_freeze/`.
 - `veranstaltung`: wie `r-folien` (Rezept `slides-with-project`), Bausteine aus `bausteine/veranstaltung`, ohne PDF. Titel `Mathematik B`, weil das Rezept ihn als Titel der Folien setzt.
 - Titel der Produkte als `block-title` im `_about.yml` des Bausteins (`m-*`, `w-*`, `veranstaltung/einfuehrung`), bei `m-*` auch `group-title` (Teil im Skript); `product-title` in `_collection.yml` nur, wo ein Produkt anders heißt (vier Aufgabenblätter). `aufgaben` setzt `full-title: "${product-title}"`, damit die Blätter den Titel der Gruppe nicht im Titel und im Dateinamen tragen.
@@ -128,9 +128,9 @@ Das alte LaTeX-Skript liegt in `/Users/maba/sciebo/mathematik-fbb/mathematik-b/0
 - Text neben Bild (`\mbildmittext`, `minipage` usw.) wird untereinander gesetzt – Bild neben Text funktioniert in
   Quarto nicht gut.
 - Mit R erstellte Grafiken (`00-pics-r/00-R/*.R`) werden als R-Code in das qmd übernommen, nicht als Bild: Daten
-  und Hilfsfunktionen in `01-daten/<name>.R` (per `source()` im ersten Chunk), der Plot-Code selbst in Chunks im
+  und Hilfsfunktionen in `daten/<name>.R` (per `source()` im ersten Chunk), der Plot-Code selbst in Chunks im
   qmd (Vorbild: `m-zwei-merkmale`).
-- Sonstige Bilder als SVG in `00-bilder/`.
+- Sonstige Bilder als SVG in `bilder/`.
 
 ## Verwandtes Projekt
 

@@ -1,6 +1,7 @@
 recipe: slides
 subfolder: folien
 link-format: pdf
+copy-folders: [daten, bilder, notizen] # bilder: Typst's image
 each-item:
   name: "${title-slug}"
   full-title: "${title}" # Folien ohne den Titel des Teils
