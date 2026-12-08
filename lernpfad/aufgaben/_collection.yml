@@ -22,5 +22,5 @@ items:
     title: Grundlagen R
   - blocks: [bcd-bausteine-r/w-daten-aufbereiten]
     title: Daten einlesen und aufbereiten
-  - bcd-bausteine-r/w-sprachmodelle
+  - bcd-bausteine-r/w-posit-assistant
   - bcd-bausteine-r/w-raeumliche-daten

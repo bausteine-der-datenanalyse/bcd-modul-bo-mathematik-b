@@ -156,6 +156,7 @@ Render-Schritte selbst auf statt des Makefiles. Bei Fragen zu Vergleich oder Ang
   gesetzt (`\text{'Summe der blauen Flächen'}`). Nicht als Fehler melden, nicht durch „…“ ersetzen.
 - Beim Gegenlesen von Folien nur Inhalt, Text und sichtbares Ergebnis prüfen. Keine ungefragten Nebenprüfungen wie
   das Nachschlagen von CSS-Klassen in `style.scss` – selbst gesetzte Klassen/Styles als gewollt annehmen.
+- Nicht rendern (kein `make render-…`, kein `quarto render`), das macht der Nutzer selbst, weil es lange dauert. Nur rendern, wenn er ausdrücklich darum bittet.
 
 ## CLAUDE.md
 

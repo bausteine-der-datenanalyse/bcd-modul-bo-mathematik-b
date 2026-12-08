@@ -23,6 +23,8 @@ items:
     name: daten-einlesen
   - blocks: [bcd-bausteine-r/w-daten-aufbereiten]
     name: daten-aufbereiten
+  - blocks: [bcd-bausteine-r/w-posit-assistant]
+    name: posit-assistant
   - blocks: [bcd-bausteine-r/w-sprachmodelle]
     name: sprachmodelle
   - blocks: [bcd-bausteine-r/w-raeumliche-daten]
