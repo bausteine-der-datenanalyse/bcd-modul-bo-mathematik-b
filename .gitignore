@@ -18,6 +18,9 @@ _freeze
 # Von loi-moi beim Rendern jeder Sammlung befüllt (Pre-Render)
 lernpfad/*/c
 
+# Checklisten für einzelne Termine, nur lokal
+/termine/
+
 /.quarto/
 **/*.quarto_ipynb
 .claude/settings.json
