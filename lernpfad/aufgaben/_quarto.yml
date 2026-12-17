@@ -4,6 +4,8 @@ project:
   pre-render: _extensions/matthiasbaitsch/loimoi/pre-render.ts
   render:
     - c/**/*.qmd
+  resources:
+    - c/**/*.zip
 
 lang: de
 

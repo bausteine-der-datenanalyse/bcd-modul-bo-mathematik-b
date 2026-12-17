@@ -2,6 +2,8 @@ project:
   type: book
   output-dir: ../../__output/lernpfad/r-folien-alle
   pre-render: _extensions/matthiasbaitsch/loimoi/pre-render.ts
+  resources:
+    - c/**/*.zip
 
 # Die Kapitel, von loi-moi geschrieben
 metadata-files:

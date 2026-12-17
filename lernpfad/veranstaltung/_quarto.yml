@@ -4,6 +4,8 @@ project:
   pre-render: _extensions/matthiasbaitsch/loimoi/pre-render.ts
   render:
     - c/**/*.qmd
+  resources:
+    - c/**/*.zip
 
 # Auch das _quarto.yml im Projekt der Studierenden (siehe add in _collection.yml)
 metadata-files:
