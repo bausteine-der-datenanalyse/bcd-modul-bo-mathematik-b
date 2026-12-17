@@ -8,6 +8,7 @@ Folgende Software muss installiert sein:
 - [R](https://cran.r-project.org/)
 - [Quarto](https://quarto.org/)
 - **rsvg-convert** – wird von Quarto benötigt, um SVG-Bilder in PDF zu konvertieren.
+- [decktape](https://github.com/astefanutti/decktape) – erzeugt die PDFs der R-Folien; mit [Node.js](https://nodejs.org/) installieren: `npm install -g decktape`
 
 
 ### rsvg-convert installieren
@@ -74,7 +75,7 @@ git pull
 git submodule update --remote
 ```
 
-2. Rendern mit `make render` (alles) oder `make render-<sammlung>` (einzeln, z. B. `make render-statistik-skript`). Die Extension loi-moi setzt die Inhalte aus den Bausteinen beim Rendern selbst zusammen (füllt den Ordner `c/` der Sammlung), daher genügt auch `quarto render`. Die PDFs der R-Folien erzeugt `make render-decktape`, die Zips von `weitere-unterlagen` `make render-weitere-unterlagen`. Ohne `make`:
+2. Rendern mit `make render` (alles) oder `make render-<sammlung>` (einzeln, z. B. `make render-statistik-skript`). Die Extension loi-moi setzt die Inhalte aus den Bausteinen beim Rendern selbst zusammen (füllt den Ordner `c/` der Sammlung), daher genügt auch `quarto render`. Die PDFs der R-Folien entstehen mit, wenn die ganze Sammlung gerendert wird (braucht decktape). Die Zips von `weitere-unterlagen` erzeugt `make render-weitere-unterlagen`. Ohne `make`:
 
 ```bash
 quarto render lernpfad/statistik-skript

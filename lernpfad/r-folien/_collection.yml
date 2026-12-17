@@ -1,6 +1,7 @@
 recipe: slides-with-project
 subfolder: folien
 parameters:
+  pdf: true
   add:
     - folien.code-workspace: "${name}.code-workspace"
     - /bcd-bausteine-r/_bcd-setup.R
@@ -11,7 +12,6 @@ parameters:
     - ./_extensions/matthiasbaitsch/tinh-common: _extensions/matthiasbaitsch/tinh-common
   links:
     Projekt zu den Folien: "${project-files}"
-    Folien als PDF: "${base-name}.pdf"
 
 items:
   - blocks: [bcd-bausteine-r/w-erste-schritte]

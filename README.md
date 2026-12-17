@@ -47,7 +47,7 @@ _extensions/               Quarto-Extension tinh
 
 ### Bausteine zusammensetzen
 
-Die Inhalte werden nicht in den Sammlungen geschrieben, sondern in den Bausteinen. Jede Sammlung in `lernpfad/` setzt die Quarto-Extension [loi-moi](https://github.com/matthiasbaitsch/quarto-loi-moi) zusammen: Die `_collection.yml` nennt das Rezept und die Bausteine je Eintrag (`items`), der Pre-Render im `_quarto.yml` der Sammlung füllt `c/`, Quarto rendert anschließend den Inhalt von `c/`. Titel kommen aus dem `_about.yml` des Bausteins. Dafür reicht `quarto render lernpfad/<sammlung>`, z. B. `quarto render lernpfad/statistik-skript`. Die PDFs der R-Folien erzeugt `make render-decktape`.
+Die Inhalte werden nicht in den Sammlungen geschrieben, sondern in den Bausteinen. Jede Sammlung in `lernpfad/` setzt die Quarto-Extension [loi-moi](https://github.com/matthiasbaitsch/quarto-loi-moi) zusammen: Die `_collection.yml` nennt das Rezept und die Bausteine je Eintrag (`items`), der Pre-Render im `_quarto.yml` der Sammlung füllt `c/`, Quarto rendert anschließend den Inhalt von `c/`. Titel kommen aus dem `_about.yml` des Bausteins. Dafür reicht `quarto render lernpfad/<sammlung>`, z. B. `quarto render lernpfad/statistik-skript`. Die PDFs der R-Folien entstehen dabei mit decktape.
 
 ```
 bausteine/*  --loi-moi (Pre-Render) + _collection.yml-->  lernpfad/<sammlung>/c/  --quarto render-->  __output/<pfad>

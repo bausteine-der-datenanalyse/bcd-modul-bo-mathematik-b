@@ -46,7 +46,7 @@ Submodul), aufgebaut wie die BCD-Bausteine: `einfuehrung/folien/` mit `folien.qm
 `lernpfad/aufgaben`, `lernpfad/r-folien`, `lernpfad/r-folien-alle`, `lernpfad/statistik-folien`, `lernpfad/statistik-skript` und `lernpfad/veranstaltung` werden mit der Extension loi-moi zusammengesetzt (Repo `matthiasbaitsch/quarto-loi-moi`, lokal `~/sciebo/lehrveranstaltungen/quarto-loi-moi`, hier unter `_extensions/matthiasbaitsch/loimoi`). Der Pre-Render im `_quarto.yml` der Sammlung legt laut `_collection.yml` (Rezept, `products` mit den Bausteinen) je Produkt einen Ordner `c/NN-name/` an. Gerendert wird mit `quarto render lernpfad/<sammlung>` (`make render-aufgaben`, `make render-r-folien`, `make render-r-folien-alle`, `make render-statistik-folien`, `make render-statistik-skript`, `make render-veranstaltung`).
 
 - `aufgaben`: Rezept `exercises-with-project` (Aufgabenblatt, Lösung, Vorschau, Zip).
-- `r-folien`: Rezept `slides-with-project`, je Foliensatz HTML und `NN-name-projekt.zip`. Was ins Zip kommt, steht unter `add` in `_collection.yml` (`./` relativ zur Sammlung, `/` relativ zu `bausteine/`). Das PDF erzeugt `make render-decktape`. Mit `freeze: auto` liegen die Ergebnisse in `_freeze/`.
+- `r-folien`: Rezept `slides-with-project`, je Foliensatz HTML und `NN-name-projekt.zip`. Was ins Zip kommt, steht unter `add` in `_collection.yml` (`./` relativ zur Sammlung, `/` relativ zu `bausteine/`). Mit `pdf: true` erzeugt loi-moi auch die PDFs mit decktape (Post-Render im `_quarto.yml`) und setzt den Link darauf, aber nur, wenn die ganze Sammlung gerendert wird, nicht bei einer einzelnen Datei oder der Vorschau. Mit `freeze: auto` liegen die Ergebnisse in `_freeze/`.
 - `r-folien-alle`: Rezept `slides-book`, ein Book mit jedem Foliensatz als Kapitel (Produkte wie in `r-folien`, Produkttitel als Kapiteltitel, Überschriften eine Ebene tiefer, Pausen entfernt). Die Kapitelliste schreibt loi-moi nach `c/_chapters.yml` (per `metadata-files` im `_quarto.yml`), mit `freeze: auto` liegen die Ergebnisse in `_freeze/`.
 - `statistik-folien`: Rezept `slides`, je `m-*`-Baustein ein PDF (Typst). Die Folien nutzen Bilder und Daten des Skripts über Symlinks in `folien/` (`bilder → ../skript/bilder`, `daten → ../skript/daten`); loi-moi folgt ihnen und kopiert den Inhalt. `_bcd-setup.R` findet `rprojroot::has_file` über den Symlink in der Sammlung. Mit `freeze: auto` liegen die Ergebnisse in `_freeze/`.
 - `statistik-skript`: Rezept `notes`, ein Book mit dem Skript jedes `m-*`-Bausteins als Kapitel; Kapitelüberschrift aus dem Titel des Bausteins, die Teile aus dessen `group-title`, `index.qmd` und `literatur.qmd` aus der Sammlung. `bibliography` zeigt direkt in `bcd-bausteine-statistik`. Mit `freeze: auto` liegen die Ergebnisse in `_freeze/`.
@@ -79,7 +79,6 @@ Schritte in `todo-quarto-extension-2.md` (löst `hsbo-maba` ab).
 ```bash
 make render           # rendert alle Sammlungen (render-<sammlung>, z. B. render-r-folien, render-aufgaben, …)
                       # mit quarto render (loi-moi als Pre-Render), packt die Zips von weitere-unterlagen
-make render-decktape   # Folien (r-folien) per decktape als PDF
 make preview FILE=bausteine/…/folien/folien.qmd  # Vorschau einer Datei in bausteine/ im Format ihres Ordners
                       # (in VS Code Cmd+Shift+B, .vscode/tasks.json)
 make snapshot          # PDFs (Folien, Skript, Aufgaben) nach __snapshot/<projekt>, diff-snapshot zum Vergleich
@@ -107,8 +106,8 @@ R-Lint-Konfiguration liegt in `.lintr` (Zeilenlänge 120, Einrückung 2).
 
 ## CI
 
-`.github/workflows/build.yaml` (Job `render`) ruft `make publish` auf (`render` und `render-decktape`, dafür
-wird decktape installiert) und lädt `__output` als Pages-Artifact
+`.github/workflows/build.yaml` (Job `render`) ruft `make publish` auf (dafür
+wird decktape installiert und die Sandbox von Chrome erlaubt) und lädt `__output` als Pages-Artifact
 hoch; der Job `deploy` published anschließend auf GitHub Pages. Das Makefile ist damit die
 maßgebliche Quelle für den Renderprozess – Änderungen am Ablauf gehören dort hin, nicht in den
 Workflow.

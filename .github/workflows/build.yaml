@@ -56,8 +56,12 @@ jobs:
       - name: Install decktape
         run: npm install -g decktape
 
+      # Ubuntu blocks the sandbox of the Chrome that decktape brings along
+      - name: Allow Chrome's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       - name: Render and export PDF
-        run: make publish PDF_JOBS=2 DECKTAPE_ARGS=--chrome-arg=--no-sandbox
+        run: make publish
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

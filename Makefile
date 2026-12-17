@@ -1,8 +1,3 @@
-PDF_JOBS ?= 8
-DECKTAPE_ARGS ?=
-
-DECKTAPE_DIRS = lernpfad/r-folien/c
-
 # Aufgaben, R and statistics slides: one folder per item (loi-moi), those with PDFs in __output
 SNAPSHOT_DIRS = $(sort $(patsubst __output/%/,%,$(dir $(wildcard __output/lernpfad/aufgaben/c/*/*.pdf \
                                                                   __output/lernpfad/r-folien/c/*/*.pdf \
@@ -11,7 +6,7 @@ SNAPSHOT_DIRS = $(sort $(patsubst __output/%/,%,$(dir $(wildcard __output/lernpf
 
 WEITERE_UNTERLAGEN = __output/lernpfad/weitere-unterlagen/c
 
-publish: render render-decktape
+publish: render
 
 render: render-aufgaben render-r-folien render-r-folien-alle render-statistik-folien render-statistik-skript \
         render-veranstaltung render-weitere-unterlagen write-teacher-link-pages
@@ -20,7 +15,8 @@ render: render-aufgaben render-r-folien render-r-folien-alle render-statistik-fo
 render-aufgaben:
 	quarto render lernpfad/aufgaben
 
-# Own project, loi-moi prepares c/ from bausteine/bcd-bausteine-r/*/folien as pre-render
+# Own project, loi-moi prepares c/ from bausteine/bcd-bausteine-r/*/folien as pre-render and makes the PDFs with
+# decktape as post-render
 render-r-folien:
 	quarto render lernpfad/r-folien
 
@@ -78,13 +74,6 @@ preview:
 write-teacher-link-pages:
 	quarto run _extensions/matthiasbaitsch/loimoi/write-teacher-link-pages.ts lernpfad
 
-render-decktape:
-	for d in $(DECKTAPE_DIRS); do \
-		find __output/$$d -maxdepth 2 -name '*.html' -print0; \
-	done | \
-		xargs -0 -P $(PDF_JOBS) -I {} \
-			sh -c 'decktape reveal $(DECKTAPE_ARGS) -s 1050x700 -p 200 "$$1" "$${1%.html}.pdf"' _ {}
-
 snapshot:
 	rm -rf __snapshot
 	for d in $(SNAPSHOT_DIRS); do \
@@ -117,7 +106,7 @@ diff-snapshot:
 
 quick-publish:
 	$(MAKE) render-statistik-skript & s=$$!; \
-	$(MAKE) render-r-folien render-statistik-folien render-aufgaben render-decktape && wait $$s
+	$(MAKE) render-r-folien render-statistik-folien render-aufgaben && wait $$s
 
 quick-snapshot: quick-publish
 	$(MAKE) snapshot
