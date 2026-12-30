@@ -29,7 +29,6 @@ Imports:
     cowplot,
     tsibble,
     wbstats,
-    mapview,
     webshot2,
     maptiles,
     RcppRoll,

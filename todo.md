@@ -13,6 +13,7 @@
 - [ ]  Video Normal-Quantil-Plots (Dichtekurven und Normalverteilung) neu aufnehmen: Folie „Idee Normal-Quantil-Plot“ erklärt jetzt die Stetigkeitskorrektur $p_i = (i - 0.5)/n$.
 - [ ]  Grafiken in den Aufgaben Kenngrößen (`bcd-bausteine-statistik/m-kenngroessen/aufgaben`) mit R erzeugen statt als SVG/PNG in `_bilder/` (`mittelwert-stange-ue`, `median-funktion-1…9`, `lorenzkurve(-e)`, Lösungen `l-kenngroessen-*.png`), wie beim Skript (Vorbild: `m-zwei-merkmale`).
 - [ ]  Aufgabe „Ein erster Plot Schritt für Schritt“ (`bcd-bausteine-r/w-ggplot2/aufgaben/10-erster-plot.qmd`): Im Lösungsblatt von loi-moi stehen die Überschriften „Schritt 1“ bis „Schritt 7“ ohne Inhalt, weil die Schritte nur vorgegebenen Code enthalten (läuft in der Lösung verborgen). Aufgabe so umbauen, dass die Lösung etwas zeigt, oder ohne Überschriften.
+- [ ]  Namen in den R-Bausteinen (`bcd-bausteine-r/w-*`) vereinheitlichen, Baustein für Baustein, auch in Aufgaben und Lösungen. Regel: Selbst vergebene Namen (Objekte, Spalten, Dateien) sind deutsch, Vorgaben von R und Fachbegriffe ohne gängige Übersetzung bleiben englisch. Erledigt sind die Folien `w-raeumliche-daten` und die Namen der Skripte, offen sind Objekte und Spalten (z. B. `d_wb_countries`) und Datendateien (z. B. `mastr-data.RData`, `data-lecture.Rdata`).
 
 ## Vielleicht irgendwann
 
