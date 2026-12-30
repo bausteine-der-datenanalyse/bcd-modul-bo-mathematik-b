@@ -1,12 +1,4 @@
-# Aufgaben, R and statistics slides: one folder per item (loi-moi), those with PDFs in __output
-SNAPSHOT_DIRS = $(sort $(patsubst __output/%/,%,$(dir $(wildcard __output/lernpfad/aufgaben/c/*/*.pdf \
-                                                                  __output/lernpfad/r-folien/c/*/*.pdf \
-                                                                  __output/lernpfad/statistik-folien/c/*/*.pdf)))) \
-                lernpfad/statistik-skript
-
 WEITERE_UNTERLAGEN = __output/lernpfad/weitere-unterlagen/c
-
-publish: render
 
 render: render-aufgaben render-r-folien render-r-folien-alle render-statistik-folien render-statistik-skript \
         render-veranstaltung render-studienarbeiten render-weitere-unterlagen write-teacher-link-pages
@@ -41,17 +33,12 @@ render-studienarbeiten:
 	quarto render lernpfad/studienarbeiten/2027
 
 # Zips to download, each with one folder: the student projects Schreiben and Präsentationen mit Quarto from
-# bcd-bausteine-r and the Mathematica app on density curves (linked from its notes and slides). Files listed one by
-# one, since the CI of bcd-bausteine-r renders the building blocks in place
+# bcd-bausteine-r and the Mathematica app on density curves (linked from its notes and slides)
 render-weitere-unterlagen:
 	rm -rf $(WEITERE_UNTERLAGEN) && mkdir -p $(WEITERE_UNTERLAGEN)
 	tmp=$$(mktemp -d) && \
-	s=bausteine/bcd-bausteine-r/w-schreiben-mit-quarto && mkdir $$tmp/schreiben-mit-quarto && \
-	cp -R $$s/schreiben-mit-quarto.qmd $$s/bibliographie.bib $$s/schreiben-mit-quarto.code-workspace $$s/bilder \
-		$$tmp/schreiben-mit-quarto && \
-	p=bausteine/bcd-bausteine-r/w-praesentationen-mit-quarto && mkdir $$tmp/praesentationen-mit-quarto && \
-	cp -R $$p/praesentationen-mit-quarto.qmd $$p/praesentationen-mit-quarto.code-workspace $$p/bilder $$p/daten \
-		$$tmp/praesentationen-mit-quarto && \
+	cp -R bausteine/bcd-bausteine-r/w-schreiben-mit-quarto $$tmp/schreiben-mit-quarto && \
+	cp -R bausteine/bcd-bausteine-r/w-praesentationen-mit-quarto $$tmp/praesentationen-mit-quarto && \
 	mkdir $$tmp/kern-dichteschaetzer-app && \
 	cp bausteine/bcd-bausteine-statistik/m-dichtekurven-und-normalverteilung/app/kern-dichteschaetzer-app.nb \
 		$$tmp/kern-dichteschaetzer-app && \
@@ -77,43 +64,6 @@ preview:
 # Teacher link pages of loi-moi (links.html, links-site.html in lernpfad/), not published
 write-teacher-link-pages:
 	quarto run _extensions/matthiasbaitsch/loimoi/write-teacher-link-pages.ts lernpfad
-
-snapshot:
-	rm -rf __snapshot
-	for d in $(SNAPSHOT_DIRS); do \
-		p=$${d#lernpfad/}; p=$${p%%/*}; \
-		mkdir -p __snapshot/$$p; \
-		cp __output/$$d/*.pdf __snapshot/$$p/; \
-	done
-
-diff-snapshot:
-	rm -rf __snapshot-diff
-	for d in $(SNAPSHOT_DIRS); do \
-		p=$${d#lernpfad/}; p=$${p%%/*}; \
-		for f in __snapshot/$$p/*.pdf; do \
-			n=`basename "$$f"`; \
-			if [ ! -f "__output/$$d/$$n" ]; then \
-				echo "removed:   $$p/$$n"; \
-			elif diff-pdf -s "$$f" "__output/$$d/$$n"; then \
-				echo "same:      $$p/$$n"; \
-			else \
-				mkdir -p __snapshot-diff/$$p; \
-				diff-pdf -m --output-diff="__snapshot-diff/$$p/$$n" "$$f" "__output/$$d/$$n"; \
-				echo "different: $$p/$$n"; \
-			fi; \
-		done; \
-		for f in __output/$$d/*.pdf; do \
-			n=`basename "$$f"`; \
-			[ -f "__snapshot/$$p/$$n" ] || echo "new:       $$p/$$n"; \
-		done; \
-	done
-
-quick-publish:
-	$(MAKE) render-statistik-skript & s=$$!; \
-	$(MAKE) render-r-folien render-statistik-folien render-aufgaben && wait $$s
-
-quick-snapshot: quick-publish
-	$(MAKE) snapshot
 
 # Check the published pages from the link page of loi-moi (written by write-teacher-link-pages) and the links on
 # them, with lychee (brew install lychee), also run on GitHub after deploying. At most 16 requests at a time and at least
@@ -165,13 +115,6 @@ update-extension:
 update-from-github:
 	git pull
 	git submodule update --recursive --remote
-
-commit:
-	git add .
-	git commit -m "WIP"
-	git push
-
-update-commit: update-from-github commit
 
 clean:
 	rm -rf __output .quarto

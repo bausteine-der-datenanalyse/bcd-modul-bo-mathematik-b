@@ -85,10 +85,8 @@ make render           # rendert alle Sammlungen (render-<sammlung>, z. B. render
                       # mit quarto render (loi-moi als Pre-Render), packt die Zips von weitere-unterlagen
 make preview FILE=bausteine/…/folien/folien.qmd  # Vorschau einer Datei in bausteine/ im Format ihres Ordners
                       # (in VS Code Cmd+Shift+B, .vscode/tasks.json)
-make snapshot          # PDFs (Folien, Skript, Aufgaben) nach __snapshot/<projekt>, diff-snapshot zum Vergleich
-make quick-snapshot    # nur das Nötige rendern (Skript parallel), dann snapshot
 make update-extension  # Extension quarto-tinh im Hauptordner und in den Submodulen statistik und r aktualisieren
-make clean             # entfernt __output sowie alle generierten c/, .quarto, _bcd-setup.* etc.
+make clean             # entfernt __output sowie alle generierten c/ und .quarto
 make update-from-github  # git pull + Submodule aktualisieren
 make bootstrap         # installiert R-Paketabhängigkeiten (aus DESCRIPTION)
 ```
@@ -110,7 +108,7 @@ R-Lint-Konfiguration liegt in `.lintr` (Zeilenlänge 120, Einrückung 2).
 
 ## CI
 
-`.github/workflows/build.yaml` (Job `render`) ruft `make publish` auf (dafür
+`.github/workflows/build.yaml` (Job `render`) ruft `make render` auf (dafür
 wird decktape installiert und die Sandbox von Chrome erlaubt) und lädt `__output` als Pages-Artifact
 hoch; der Job `deploy` published anschließend auf GitHub Pages. Das Makefile ist damit die
 maßgebliche Quelle für den Renderprozess – Änderungen am Ablauf gehören dort hin, nicht in den
