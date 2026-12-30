@@ -57,7 +57,7 @@ Submodul), aufgebaut wie die BCD-Bausteine: `einfuehrung/folien/` mit `folien.qm
 
 ## Studienarbeiten
 
-`studienarbeit/pool/` enthält ein `.qmd` pro Thema (Titel, Betreuende und Literatur im Kopf), `studienarbeit/template.qmd` den gemeinsamen Rahmen. Je Jahrgang ein Ordner in `lernpfad/studienarbeiten/` (z. B. `2027`) mit den Themen und Terminen in `_term-papers.yml`. Zusammengesetzt vom Skript `term-papers.ts` von loi-moi, ohne Rezept und `_collection.yml`; beschrieben in dessen `SPEC.md`. Dabei entsteht auch `c/overview.html`, die Themenliste mit Links zum Einfügen in Moodle, und `c/short-list.txt`, dieselbe Liste als Text für die Tabelle zum Eintragen (Nachname aus `betreuende-kurz` im Thema). Gerendert mit `make render-studienarbeiten`, nicht Teil von `make render`, solange die Termine nicht feststehen.
+`studienarbeit/pool/` enthält ein `.qmd` pro Thema (Titel, Betreuende und Literatur im Kopf), `studienarbeit/template.qmd` den gemeinsamen Rahmen. Je Jahrgang ein Ordner in `lernpfad/studienarbeiten/` (z. B. `2027`) mit den Themen und Terminen in `_term-papers.yml`. Zusammengesetzt vom Skript `term-papers.ts` von loi-moi, ohne Rezept und `_collection.yml`; beschrieben in dessen `SPEC.md`. Dabei entsteht auch `c/overview.html`, die Themenliste mit Links zum Einfügen in Moodle, und `c/short-list.txt`, dieselbe Liste als Text für die Tabelle zum Eintragen (Nachname aus `betreuende-kurz` im Thema). Gerendert mit `make render-studienarbeiten`, Teil von `make render`; der Jahrgang steht im Makefile.
 
 ## Quarto-Extension `tinh` und Brand
 

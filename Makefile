@@ -9,7 +9,7 @@ WEITERE_UNTERLAGEN = __output/lernpfad/weitere-unterlagen/c
 publish: render
 
 render: render-aufgaben render-r-folien render-r-folien-alle render-statistik-folien render-statistik-skript \
-        render-veranstaltung render-weitere-unterlagen write-teacher-link-pages
+        render-veranstaltung render-studienarbeiten render-weitere-unterlagen write-teacher-link-pages
 
 # Own project, loi-moi prepares c/ from bausteine/*/*/aufgaben as pre-render
 render-aufgaben:
