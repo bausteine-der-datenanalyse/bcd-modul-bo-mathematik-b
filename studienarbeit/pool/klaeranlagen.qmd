@@ -1,0 +1,8 @@
+---
+title: Auswertung von kommunalen Daten zur Dimensionierung von Kläranlagen
+betreuende:
+  - Prof. Dr.-Ing. Christian Kazner (inhaltliche Fragen)
+betreuende-kurz: Kazner
+---
+
+Wird noch ergänzt.

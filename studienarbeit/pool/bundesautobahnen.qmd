@@ -1,0 +1,25 @@
+---
+title: Verkehr auf Bundesautobahnen
+betreuende:
+  - Prof. Dr.-Ing. Sebastian Seipel (inhaltliche Fragen)
+betreuende-kurz: Seipel
+literatur:
+  - Pinkofsky, L. (2006). Typisierung von Ganglinien der Verkehrsstärke und ihre Eignung zur Modellierung der Verkehrsnachfrage. Dissertation, TU Braunschweig
+  - Geistefeldt, J., Hohmann, S., & Estel, A. (2018). Ermittlung der geeigneten Verkehrsnachfrage als Bemessungsgrundlage von Straßen. BAST, Forschung kompakt
+---
+
+Für die Bewertung der bestehenden und die Planung der zukünftigen Straßenverkehrsinfrastruktur werden Informationen über das aktuelle sowie Prognosen für das zukünftige Verkehrsaufkommen benötigt. Auf Autobahnen und Bundesstraßen unterhält die Bundesanstalt für Straßenwesen (BAST) dazu Dauerzählstellen. Die gewonnenen Daten werden auch online zur Verfügung gestellt, siehe <https://bit.ly/2LP2vUJ> und <https://bit.ly/2RO7wR5>.
+
+Eine wichtige Bezugsgröße ist die Durchschnittliche Tägliche Verkehrsstärke (DTV), mit der die Verkehrsstärke in Anzahl an Kraftfahrzeugen pro 24 Stunden angegeben wird. Bezugszeitraum ist dabei in der Regel ein Jahr. Die stündliche Verteilung der DTV über einen Tag beschreibt die Tagesganglinie. Entsprechend der Charakteristik von Ganglinien können Verkehrstypen definiert werden, zum Beispiel nach Ortslage oder Wochentag (vergleiche Pinkofsky, 2006).
+
+Im Rahmen dieser Studienarbeit sollen basierend auf den Stundendaten automatischer Zählstellen auf Autobahnen folgende Untersuchungen durchgeführt werden:
+
+1. Identifizieren Sie deutschlandweit besonders stark befahrene Streckenabschnitte und stellen Sie diese auf einer Karte dar.
+2. Untersuchen Sie den Verkehr an repräsentativen Zählstellen in Nordrhein-Westfalen:
+    a. Wählen Sie geeignete Zählstellen aus (4-streifige Autobahn^[z.B. A52, Zählstelle Essen-Bredeney oder A44, Zählstelle Neersen], 6-streifige Autobahn^[z.B. A40, Zählstelle Essen-Kray oder A3, Zählstelle AK Hilden], Autobahn im Ballungsgebiet, Autobahn im ländlichen Raum) und begründen Sie Ihre Wahl.
+    b. Stellen Sie hierfür die Stundenwerte der DTV zusammen.
+    c. Bestimmen Sie die Ganglinien der einzelnen Zählstellen und vergleichen Sie dabei verschiedene Darstellungsformen (Ganglinie DTV über alle Wochentage, Ganglinie DTV für die einzelnen Wochentage, Ganglinie im Leicht- und Schwerverkehr usw.)
+    d. Über die Tagesganglinien soll als weitere Standardkenngröße die Spitzenstunde (Stunde mit der höchsten Belastung in Kfz/h an einem Tag) und deren Anteil an der DTV in Prozent bestimmt werden. Untersuchen Sie darüber hinaus die Zeitbereiche von 6-10 Uhr und von 15-19 Uhr an mittleren Werktagen (Di bis Do) außerhalb der Ferien und ohne Feiertage.
+    e. Untersuchen Sie die Entwicklung des Verkehrsaufkommens über die Jahre 2003 bis 2018. Lässt sich aus den Daten eine Trendprognose ableiten? Gehen Sie dabei insbesondere auf den prozentualen Anteil des Schwerverkehrs ein. Gibt es einen Zusammenhang mit wirtschaftlichen Entwicklungen (Just-in-time-Produktion, Onlinehandel)?
+    f. Werten Sie den Motorradverkehr im Hinblick auf Tages- und Jahreszeiten aus.
+    g. Identifizieren Sie für alle Zählstellen das Verkehrsaufkommen in der so genannten 50. Stunde (Geistefeldt et al., 2018).

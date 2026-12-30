@@ -1,0 +1,28 @@
+---
+title: Auswertung einer Verkehrserhebung und Ermittlung des Durchgangsverkehrs in Bochum-Hamme
+betreuende:
+  - Prof. Dr.-Ing. Iris Mühlenbruch (inhaltliche Fragen)
+betreuende-kurz: Mühlenbruch
+---
+
+In Bochum-Hamme wurden entlang der Hildegard-, der Robert- und der Hedwigstraße Verkehrserhebungen durchgeführt, in denen entlang der genannten Straßen jeweils an zwei Messpunkten Verkehrsteilnehmende erfasst wurden. Die Standorte der Kameras sind der @fig-kamerastandorte zu entnehmen.
+
+![Kamerastandorte](bilder/verkehrszeiten.png){#fig-kamerastandorte width=60mm}
+
+Die Erfassung erfolgte anonym, es wurden verschlüsselte MAC-Adressen erhoben. Jede erfasste MAC-Adresse enthält einen Zeitstempel. Die Rohdaten enthalten den Zeitstempel und die verschlüsselten MAC-Adressen. Dabei werden in einem Radius von ca. 30\ m um den Standort herum alle zwei Sekunden MAC-Adressen erfasst, daher kommt es zu sehr vielen Duplikaten.
+
+Im Rahmen dieser Studienarbeit sollen die Daten aufbereitet und statistisch ausgewertet werden. Bei Ihrer Analyse müssen Sie untersuchen, welche Adressen an beiden Standorten erfasst wurden und in welchem zeitlichen Abstand.
+
+Im Einzelnen sind folgende Fragen zu beantworten:
+
+- Stellen Sie die untersuchten Straßen und die Erfassungspunkte in einem Stadtplan graphisch dar.
+- Wie hoch ist die Anzahl der Verkehrsteilnehmenden? Können diese unterschiedlichen Verkehrsmittel zugewiesen werden? Beachten Sie typische Reisezeitgeschwindigkeiten.
+- Wie lange sind die Reisezeiten bzw. Reisezeitgeschwindigkeiten zwischen den beiden Standorten der Kameras? Unterscheiden Sie die Verkehrsmittel.
+- Betrachten Sie nun ausschließlich Kfz-Fahrende: Wie hoch ist der Anteil des Durchgangsverkehrs, die Anzahl der Verkehrsteilnehmenden, die zwischen den Kamerastandorten 1 und 2 nur "durchfahren"? Geben Sie Konfidenzintervalle an!
+- Beschreiben Sie Unterschiede zwischen den verschiedenen Straßen.
+
+Anzugeben sind die üblichen Kenngrößen wie zum Beispiel Mittelwerte, Standardabweichungen und sinnvoll gewählte Quantilwerte.
+
+Lassen sich aus den Erhebungen allgemeingültige Aussagen über den Verkehr auf innerstädtischen Straßen ableiten? Sind die gemessenen Reisegeschwindigkeiten repräsentativ und wenn ja, wofür? Welche Konsequenzen können aus der Höhe des Anteils des Durchgangsverkehrs gezogen werden?
+
+<!-- Der Link zu den Rohdaten aus der Fassung 2024/25 fehlt hier, weil dieses Repository öffentlich ist -->

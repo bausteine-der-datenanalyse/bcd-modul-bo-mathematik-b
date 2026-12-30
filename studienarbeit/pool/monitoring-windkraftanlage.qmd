@@ -1,0 +1,24 @@
+---
+title: Auswertung von Monitoringdaten einer Windkraftanlage
+betreuende:
+  - Prof. Dr.-Ing. Matthias Baitsch (inhaltliche Fragen)
+betreuende-kurz: Baitsch
+literatur:
+  - Lachmann, S. 2014. Kontinuierliches Monitoring zur Schädigungsverfolgung an Tragstrukturen von Windenergieanlagen. Dissertation. Ruhr-Universität Bochum.
+---
+
+Im Rahmen eines von der Deutschen Forschungsgemeinschaft geförderten Projekts zur Lebensdauerprognose von Windenergieanlagen wurden an einer Anlage in Dortmund (Abbildung unten) umfangreiche Monitoringdaten erhoben. Im Rahmen dieser Studienarbeit sollen die Daten statistisch ausgewertet werden.
+
+Ziel dabei ist es zunächst, die sehr umfangreichen Daten geeignet zusammenzufassen und auszuwerten. Anschließend soll mithilfe dieser Daten ein Zusammenhang zwischen den gemessenen Windgeschwindigkeiten und der Beanspruchung des Turms der Windkraftanlage hergestellt werden. Grundlage hierzu sind die gemessenen Verschiebungen/Verzerrungen und Beschleunigungen.
+
+![](bilder/turbine.png){width=60mm fig-align="center"}
+
+Eine umfassende Darstellung der Messkonfiguration sowie verschiedene Ansätze zur Auswertung und Ermittlung von Beanspruchungen finden sich in (Lachmann 2014).
+
+Bearbeiten Sie folgende Punkte:
+
+- Die vorliegenden Daten aus den Jahren 2010 bis 2013 wurden mit einer hohen Abtastrate erfasst (bis zu 100\ Hz) und umfassen komprimiert gut 500\ GB. Fassen Sie die Daten mithilfe geeigneter Lage- und Variabilitätsmaße so zusammen, dass Messergebnisse über längere Zeiträume (Tage, Monate, Jahre) dargestellt werden können.
+- Bei Windkraftanlagen gibt es besondere Betriebszustände (Kabelverdrillung, Stoppvorgänge, vergleiche Kapitel 5.4 und 5.7 in (Lachmann 2014)), die in den Daten manuell nur mit unvertretbar hohem Aufwand aufgefunden werden können. Erarbeiten Sie Methoden, mit denen solche Anomalien auf Grundlage statistischer Kennwerte automatisch erkannt werden können.
+- Berechnen Sie aus den verschiedenen aufgenommenen Beschleunigungswerten eine resultierende Beschleunigungsrichtung und Amplitude.
+- Maßgebend für die Lebensdauer des Turms sind die auftretenden wechselnden Spannungen aus der Biegebeanspruchung. Berechnen Sie mithilfe der gemessenen Weggrößen das auftretende Biegemoment in den beiden Messebenen sowie dessen Richtung (siehe Kapitel 5.2 in (Lachmann 2014)).
+- Die Richtung von Beschleunigung und Biegemoment muss offensichtlich mit der Windrichtung zusammenhängen. Lässt sich dieser Zusammenhang in den Daten wiederfinden?

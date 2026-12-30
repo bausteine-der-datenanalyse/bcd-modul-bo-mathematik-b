@@ -17,6 +17,7 @@ _freeze
 
 # Von loi-moi beim Rendern jeder Sammlung befüllt (Pre-Render)
 lernpfad/*/c
+lernpfad/studienarbeiten/*/c
 
 # Checklisten für einzelne Termine, nur lokal
 /termine/

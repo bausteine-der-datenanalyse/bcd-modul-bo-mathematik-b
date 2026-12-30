@@ -1,0 +1,44 @@
+---
+title: Statistische Auswertung von thermo-physikalischen Gesteinskennwerten
+betreuende:
+  - Prof. Dr.-Ing. Bastian Welsch (inhaltliche Fragen)
+betreuende-kurz: Welsch
+literatur:
+  - "Bär, K., Reinsch, T., and Bott, J.: The PetroPhysical Property Database (P³) -- A Global Compilation of Lab-measured Rock Properties, Earth Syst. Sci. Data, 12, 2485 -- 2515, <https://doi.org/10.5880/GFZ.4.8.2019.P3>"
+---
+
+Für die geowissenschaftliche Erkundung, Ressourcenbewertung und Planung von unterirdischen Infrastrukturprojekten sind Informationen über die physikalischen Eigenschaften von Gesteinen essenziell. Die offene PetroPhysical Property Database (P³) kompiliert weltweit im Labor gemessene Gesteinseigenschaften samt umfangreicher Metadaten.
+
+Die Daten beinhalten thermophysikalische, mechanische, elektrische und magnetische Eigenschaften sowie petrographische und stratigraphische Klassifikationen und Standortinformationen mit Qualitätskennungen.
+
+Im Rahmen dieser Studienarbeit sollen mithilfe der Programmiersprache R Auswertungen und Darstellungen erfolgen, die die Vielfalt und Struktur des Datenbestandes erschließen und ausgewählte Fragestellungen statistisch beantworten. Ziel ist es, aus den hochdimensionalen Daten anschauliche Auswertungen zu erzeugen und Unterschiede zwischen verschiedenen Gesteinstypen und Regionen sichtbar zu machen.
+
+Im Rahmen dieser Studienarbeit sollen **nur die Parameter**
+
+- Value Bulk Density
+- Value Total Porosity
+- Value Apparent Permeability
+- Value Thermal Conductivity
+- Value Specific Heat Capacity
+
+untersucht werden.
+
+Die Auswertung nach unterschiedlichen Gesteinsarten soll auf Basis der petrographischen Zuordnung erfolgen. Zur Unterscheidung der Gesteinsarten soll die Rock Classification ID gemäß der P³-Petrographie-Systematik herangezogen werden (siehe Tabellenblatt "Petrography"), wobei die **Untergruppen** immer vollständig mit einzubeziehen sind.
+
+**Bearbeiten Sie hierzu folgende Punkte:**
+
+1. **Mit dem Datensatz vertraut machen**
+    - Laden Sie die aktuelle Version der P³-Datenbank (Link in der Literatur) in R.
+    - Untersuchen Sie die Struktur des Datensatzes.
+    - Verstehen Sie das Schema der petrographischen Einteilung mittels Rock Classification ID und der Untergliederung mittels Rang.
+2. **Globale und regionale Verteilung der Probennahmepunkte darstellen**
+    - Stellen Sie die geographische Verteilung aller Proben auf einer Karte dar (einmal weltweit, einmal für Deutschland).
+    - Identifizieren Sie Regionen mit hoher / niedriger Datendichte.
+    - Vergleichen Sie die Verteilung der wichtigsten petrographischen Hauptgruppen (Petrographie-Rang 2) weltweit.
+3. **Eigenschaften nach Petrographie**
+    - Ermitteln Sie für die unterschiedlichen petrographischen Einheiten Mittelwert, Median, Standardabweichung und Spannweite der fünf oben genannten Parameter. Gehen Sie dabei wie folgt vor:
+        - Gehen Sie immer von Einheiten höherer Hierarchie (also niedrigerem Rang) zu den Untereinheiten (also zum höheren Rang).
+        - Stellen Sie den nächsthöheren Rang (also die Untereinheiten) einer übergeordneten Einheit nur dann dar, wenn für alle Untereinheiten der übergeordneten Einheit eine Mindestzahl an 10 Messwerten für den entsprechenden Parameter vorliegt.
+    - Stellen Sie die Verteilungen für die unterschiedlichen Einheiten mit geeigneten Visualisierungen grafisch dar.
+4. **Korrelation von Porosität und Wärmeleitfähigkeit siliziklastischer Gesteine**
+    - Untersuchen Sie, ob zwischen den Parametern Total Porosity und Thermal Conductivity bei den siliziklastischen Gesteinen (ID 10745 und Untergruppen) eine Korrelation besteht.

@@ -1,0 +1,24 @@
+pool: ../../../studienarbeit/pool
+template: ../../../studienarbeit/template.qmd
+
+values:
+  abgabetermin: 5. April 2027
+  pruefungszeitraum: April 2027
+  literatur: [] # für Themen ohne eigene Literatur
+
+topics:
+  - radverkehr
+  - verkehrsunfaelle
+  - bundesautobahnen
+  - starkregen
+  - monitoring-windkraftanlage
+  - gesteinsproben
+  - fahrradabstellplaetze
+
+# Eintrag je Thema in c/overview.html, der Liste für Moodle; das Jahr steht auch in der Adresse
+overview: >-
+  <li><a href="https://bausteine-der-datenanalyse.github.io/bcd-modul-bo-mathematik-b/lernpfad/studienarbeiten/2027/c/${name}.html"
+  target="_blank">${title}</a><br/>${betreuende}</li>
+
+# Zeile je Thema in c/short-list.txt, der Liste für die Tabelle zum Eintragen
+short-list: "${title} (${betreuende-kurz})"

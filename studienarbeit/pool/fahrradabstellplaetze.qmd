@@ -1,0 +1,45 @@
+---
+title: Auslastungsdaten öffentlicher Fahrradabstellanlagen
+betreuende:
+  - Prof. Dr.-Ing. David Kohlrautz (inhaltliche Fragen)
+betreuende-kurz: Kohlrautz
+literatur:
+  - "Kohlrautz, D., Kuhnimhof, T. (2024): Planning for bicycle parking: Predicting demand using stated preference and count data. Journal of Cycling and Micromobility Research. Volume 2, Dezember 2024, 100011."
+---
+
+Öffentliche Fahrradabstellanlagen dienen dazu, den Radverkehr zu fördern und den öffentlichen Raum von wild abgestellten Fahrrädern zu entlasten. Letzteres ist notwendig, um der Abstellung auf Gehwegen vorzubeugen, Barrieren für zu Fuß Gehende und Personen mit Mobilitätseinschränkungen zu verhindern, Rettungswege freizuhalten und das Stadtbild zu verbessern.
+
+![](bilder/radlstellplatz-grosshadern.jpeg){width=90mm fig-align="center"}
+
+::: {style="text-align: center"}
+`#h(1fr)`{=typst}Bildquelle: P+R Park & Ride GmbH`#h(1fr)`{=typst}
+:::
+
+Zur Erreichung dieser Ziele ist ein ausreichendes Angebot an diebstahlsicheren, gut positionierten und nutzungsfreundlichen Fahrradabstellanlagen notwendig. Zugleich ist eine besondere Problematik öffentlicher Fahrradabstellanlagen, dass immer wieder Fahrräder zurückgelassen werden, die nach und nach durch Witterung und Vandalismus ihre Fahrtauglichkeit verlieren, bis nur noch einzelne Teile übrig bleiben. Dies blockiert Kapazitäten, weshalb einige Städte ihre Fahrradabstellanlagen systematisch auf aufgegebene Fahrräder überprüfen und diese Räder anschließend einlagern und nach einer Frist entsorgen. Die Stadt München führt dies über die städtische Park and Ride GmbH einmal sowie an einzelnen Standorten sogar zweimal pro Jahr durch. Hieraus ist ein umfangreicher Datensatz mit den folgenden Angaben entstanden:
+
+| Angabe            | Erklärung                                                      |
+|-------------------|----------------------------------------------------------------|
+| Datum Markierung  | Datum der Erhebung der Fahrradabstellanlage                    |
+| Makro-Standort    | Standort der Fahrradabstellanlage im Stadtgebiet               |
+| FS lt. Liste      | Theoretisch vorhandene Anzahl an Fahrradabstellplätzen         |
+| FS aktuell        | Tatsächlich vorhandene Anzahl an Fahrradabstellplätzen         |
+| FS abgestellt     | Anzahl abgestellter Fahrräder                                  |
+| Markiert          | Davon als aufgegebene Fahrräder markiert                       |
+| Entfernt          | Anzahl tatsächlich nach Markierung entfernter Fahrräder        |
+| Entfernt Schrott  | Anzahl auf Grund des Zustands direkt entsorgter Fahrräder      |
+
+Ziel der Arbeit ist die Untersuchung des Datensatzes basierend auf den folgenden Schritten:
+
+1. Bereiten Sie die Datensätze auf.
+    a. Über verschiedene Jahre hinweg
+    b. Mittelwertbildung je Jahr für mehrfach erhobene Fahrradabstellanlagen für die Kapazität sowie die Anzahl abgestellter, markierter und entsorgter Fahrräder
+    c. Aggregierte Kenngrößen für die Makrostandorte
+2. Ermitteln Sie zusätzliche GIS-basierte Daten und bestimmen Sie je Standort Kenngrößen, wie die Entfernung zu U-Bahnhöfen, S-Bahnhöfen oder wichtigen Points-of-Interest oder Lage im Stadtgebiet zum Beispiel über die Berechnung der Entfernung zum Marienplatz.
+3. Führen Sie eine statistische Untersuchung des Datensatzes auf Regelmäßigkeiten durch.
+    a. Korrelation zwischen Angebot, Auslastung und der Anzahl markierter und entsorgter Fahrräder
+    b. Regression der Nachfrage nach Fahrradabstellanlagen basierend auf der Lage des Standorts
+    c. Regression des absoluten oder relativen Aufkommens an aufgegebenen Rädern basierend auf der Lage des Standorts
+4. Erstellen Sie Karten der Auslastung der Fahrradabstellanlagen in München basierend auf den Makrostandorten sowie entweder für die gesamte Münchner Innenstadt oder für einzelne Standorte.
+5. Identifizieren Sie, wo ein zusätzlicher Ausbau von öffentlichen Fahrradabstellanlagen in München erforderlich ist.
+
+Beachten Sie, dass die Anzahl an Fahrradabstellanlagen über die Jahre hinweg durch die Errichtung neuer Fahrradabstellanlagen, aber auch durch den meist durch Bauarbeiten bedingten temporären Abbau vorhandener Fahrradabstellanlagen schwankt, und überlegen Sie sich einen sinnvollen Umgang mit dieser Problematik.

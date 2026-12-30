@@ -1,0 +1,70 @@
+---
+subtitle: Studienarbeit Mathematik B (Master)
+---
+
+## Aufgabenstellung
+
+${content}
+
+### Anmerkung
+
+Die oben genannten Punkte sind als Leitfaden zur Bearbeitung gedacht. Bearbeiten Sie diese Punkte mit den in der Vorlesung behandelten Methoden, dann können Sie eine gute Note erzielen. Um eine sehr gute Note zu erreichen, müssen Ihre Untersuchungen einen eigenständigen Anteil aufweisen. Dies kann dadurch geschehen, dass Sie in Ihrer Arbeit Fragen bearbeiten, die oben nicht genannt sind. Weiterhin können Sie sich selbständig statistische Methoden oder Darstellungsformen erarbeiten, die in der Vorlesung nicht behandelt wurden.
+
+## Prüfungsleistung
+
+Die Prüfungsleistung für das Modul Mathematik B umfasst
+
+- eine schriftliche Ausarbeitung in Form einer kurzen wissenschaftlichen Arbeit oder eine Präsentation,
+- ein Abgabegespräch mit Fragen zu den mathematischen Zusammenhängen.
+
+Beachten Sie die folgenden Hinweise.
+
+### Bearbeitung
+
+Die Bearbeitung der Studienarbeit kann allein oder in Gruppen von zwei Studierenden erfolgen. Verwenden Sie für die statistischen Auswertungen die Programmiersprache R.
+
+### Schriftliche Ausarbeitung
+
+Die schriftliche Ausfertigung der Studienarbeit soll ca. 15 Seiten umfassen. Die Ausarbeitung soll sich an einem typischen wissenschaftlichen Fachartikel der jeweiligen Disziplin orientieren. Mögliche Gliederung:
+
+- Beschreiben Sie die Problemstellung und die damit verbundenen statistischen Fragestellungen.
+- Stellen Sie die Methoden vor, die Sie bei der Analyse der Daten eingesetzt haben.
+- Bereiten Sie die Ergebnisse der Untersuchung auf.
+- Fassen Sie die wichtigsten Erkenntnisse aus der Untersuchung zusammen und leiten Sie ggf. Handlungsempfehlungen ab.
+
+Der Bericht kann mit Quarto (empfohlen) oder jedem anderen geeigneten Programm erstellt werden. Eine kurze Einführung zur Erstellung wissenschaftlicher Dokumente in Quarto finden Sie auf Moodle.
+
+### Präsentation
+
+In einer Präsentation von ca. 15 Minuten sollen die Aufgabenstellung, die verwendeten Methoden und die wichtigsten Ergebnisse in einem Vortrag dargestellt werden. Die Folien zur Präsentation können auf Grundlage der Folien aus der Vorlesung mit Quarto oder einer anderen geeigneten Software erstellt werden.
+
+### Mündliche Prüfung
+
+In der mündlichen Prüfung zur Hausarbeit wird auf die mathematischen Grundlagen der eingesetzten Methoden und allgemein auf die Inhalte der Vorlesung Bezug genommen. Die Prüfungen erfolgen einzeln.
+
+### Termine
+
+Spätester Abgabetermin für die schriftliche Ausarbeitung ist der **${abgabetermin}**. Zum Abgabetermin ist die schriftliche Dokumentation als PDF-Dokument sowie der zugehörige Quellcode auf Moodle hochzuladen. Eine Abgabe in ausgedruckter Form, per E-Mail oder auf einem Datenträger ist nicht erforderlich. Die Vorträge und mündlichen Prüfungen finden im ${pruefungszeitraum} statt, Termine werden rechtzeitig bekannt gegeben.
+
+### Bewertung der Studienleistung
+
+|      |                     |                                                                                                    |
+|-----:|---------------------|----------------------------------------------------------------------------------------------------|
+| 20\ % | Umsetzung in R      | Schwierigkeitsgrad und Qualität der Umsetzung in R                                                 |
+| 40\ % | Schriftlicher Teil  | Vollständigkeit und Relevanz der statistischen Untersuchungen, Qualität von Darstellung und Text oder |
+| 40\ % | Präsentation        | Vollständigkeit und Relevanz der statistischen Untersuchungen, Qualität der Darstellung und Vortrag |
+| 40\ % | Kolloquium          | Verständnis der theoretischen Zusammenhänge                                                        |
+
+## Literatur
+
+- Unterlagen zur Vorlesung Mathematik B im Master
+${literatur}
+
+## Betreuung
+
+Ansprechpartner für Fragen zu dieser Studienarbeit sind:
+
+- Prof. Dr.-Ing. Matthias Baitsch (Umsetzung in R)
+${betreuende}
+
+Bitte stellen Sie Fragen entweder per E-Mail oder zu den angegebenen Sprechzeiten.

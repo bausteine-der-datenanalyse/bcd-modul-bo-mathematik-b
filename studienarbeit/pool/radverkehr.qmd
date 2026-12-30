@@ -1,0 +1,21 @@
+---
+title: Auswertung von Dauerzählstellen für den Radverkehr
+betreuende:
+  - Prof. Dr.-Ing. Iris Mühlenbruch (inhaltliche Fragen)
+betreuende-kurz: Mühlenbruch
+---
+
+Bundesweit wird in vielen Kommunen der Radverkehr gefördert. Im nationalen Radverkehrsplan der Bundesregierung wird ein Radverkehrsanteil in den Kommunen von 14% (Anteil am Modal Split der Wege insgesamt, ermittelt über repräsentative Haushaltsbefragungen) für möglich gehalten. Viele Kommunen, z.B. Münster mit 40% oder München mit 17% liegen bereits heute über diesem Wert, Berlin liegt mit 13% Radverkehrsanteil ebenfalls über dem aktuellen Bundesdurchschnitt (11%). Neben der Erhebung des Modal Splits werden zunehmend Dauerzählstellen für den Radverkehr eingerichtet, um eine bessere Datengrundlage u. a. zur Dimensionierung von Radverkehrsanlagen vorliegen zu haben.
+
+Generalisierbare Tages-, Wochen- und Jahresganglinien des Radverkehrs sind gegenwärtig noch Gegenstand der Forschung. Die ERA (Empfehlungen für Radverkehrsanlagen) gibt folgende Indizes als Orientierungswerte an (Jahresdurchschnitt = 1.0): Januar: 0.6; Februar: 0.6; März: 0.8; April: 1.0; Mai: 1.1; Juni: 1.4; Juli: 1.4; August: 1.3; September: 1.4; Oktober: 1.0; November: 0.8; Dezember: 0.6.
+
+Im Rahmen dieser Studienarbeit sollen Daten von Dauerzählstellen für den Radverkehr in Berlin und Münster untersucht und ausgewertet werden. Dabei wird zunächst der gesamte Radverkehr in Berlin und Münster betrachtet. Anschließend sollen die beiden ausgewählten Zählstellen Oberbaumbrücke in Berlin und Hammer Straße (Zählstelle 100034980) in Münster näher analysiert werden.
+
+Den vorliegenden Datensätzen können für die verschiedenen Standorte der Dauerzählstellen Stundenwerte jeweils für das gesamte Jahr entnommen werden.
+
+1. Stellen Sie alle Radverkehrszählstellen in Berlin und Münster geographisch dar und heben Sie die ausgewählten Zählstellen visuell hervor.
+2. Stellen Sie das Radverkehrsaufkommen aller Dauerzählstellen in den beiden Städten für ein ganzes Jahr grafisch dar. Heben Sie dabei die beiden ausgewählten Zählstellen hervor. Verwenden Sie geeignete Diagramme, um das jährliche Aufkommen zu visualisieren und Unterschiede zwischen den hervorgehobenen Standorten zu verdeutlichen.
+3. Stellen Sie den Jahresverlauf des Radverkehrs bezogen auf die Monate für beide Standorte dar und gleichen Sie diesen mit den ERA-Vorgaben (siehe oben) ab. Gehen Sie auf Unterschiede zwischen den Standorten ein.
+4. Bilden Sie Tagesganglinien für typische Werktage (Dienstag bis Donnerstag) im Mittel über ganze Jahre für beide Standorte. Schwankungsbereiche (z.B. die Standardabweichungen) sollen dabei erkennbar sein.
+5. Stellen Sie die Gesamtentwicklung des Radverkehrs an beiden Standorten über mehrere Jahre dar (soweit möglich).
+6. Untersuchen Sie den Zusammenhang zwischen der Nutzung des Fahrrades und ausgewählten Wetterparametern. Nutzen Sie hierfür geeignete Wetterdaten für Berlin und Münster und gehen Sie auf Unterschiede zwischen den beiden Städten ein.

@@ -1,0 +1,18 @@
+---
+title: Verkehrsunfälle mit Fahrradbeteiligung
+betreuende:
+  - Prof. Dr.-Ing. Sebastian Seipel (inhaltliche Fragen)
+betreuende-kurz: Seipel
+literatur:
+  - Lakes, T. (2017). Eine räumlich differenzierte Analyse von Verkehrsunfällen mit Radfahrer- und Fußgängerbeteiligung in Berlin. Bundesgesundheitsblatt - Gesundheitsforschung - Gesundheitsschutz, 60(12)
+---
+
+Um gezielte Maßnahmen zur Erhöhung der Verkehrssicherheit ergreifen zu können, ist eine gute Kenntnis des Unfallgeschehens erforderlich. Die statistischen Ämter des Bundes und der Länder stellen hierzu auf <https://unfallatlas.statistikportal.de> eine interaktive Webapplikation zur Verfügung, mit der man sich einen ersten Überblick verschaffen kann. Verlinkt sind von dieser Seite auch die zugrunde liegenden Rohdaten. Im Rahmen dieser Studienarbeit sind diese Daten zu Verkehrsunfällen statistisch auszuwerten, wobei besonderes Augenmerk auf das Ruhrgebiet und auf Unfälle mit Fahrradbeteiligung gelegt werden soll. Eine beispielhafte Untersuchung für die Stadt Berlin findet sich in (Lakes, 2017).
+
+Die folgenden Punkte sind als Anregung für die durchzuführenden Untersuchungen zu verstehen:
+
+1. Stellen Sie das deutschlandweite Unfallgeschehen auf einer Karte graphisch dar.
+2. Erstellen Sie eine vergleichbare Darstellung für das Ruhrgebiet oder für Bochum.
+3. Bewerten Sie die Häufigkeit von Unfällen mit Radfahrer- und Fußgängerbeteiligung im Ruhrgebiet im bundesweiten Vergleich. Gibt es innerhalb des Ruhrgebiets signifikante Unterschiede?
+4. Untersuchen Sie, wie sich Unfälle über die Tageszeit und über das Jahr entwickeln. Interessant ist dabei insbesondere die Frage, ob die Angaben der ERA (Empfehlungen für Radverkehrsanlagen) zum Radverkehrsaufkommen mit den Unfallzahlen korrelieren.^[Generalisierbare Tages-, Wochen- und Jahresganglinien des Radverkehrs sind gegenwärtig noch Gegenstand der Forschung. Soweit aus Erhebungen im Planungsraum keine Jahresganglinie ableitbar ist, kann vorläufig mit folgenden Monatsindices unter Berücksichtigung des Wettereinflusses gearbeitet werden (Jahresdurchschnitt = 1.0): Januar 0.6, Februar 0.6, März 0.8, April 1.0, Mai 1.1, Juni 1.4, Juli 1.4, August 1.3, September 1.4, Oktober 1.0, November 0.8, Dezember 0.6.]
+5. Bewerten Sie, ob Radverkehrsunfälle häufiger bei Dunkelheit oder bei Tageslicht stattfinden.

@@ -36,6 +36,10 @@ render-statistik-skript:
 render-veranstaltung:
 	quarto render lernpfad/veranstaltung
 
+# One project per year, loi-moi puts the topics from studienarbeit/pool into studienarbeit/template.qmd as pre-render
+render-studienarbeiten:
+	quarto render lernpfad/studienarbeiten/2027
+
 # Zips to download, each with one folder: the student projects Schreiben and Präsentationen mit Quarto from
 # bcd-bausteine-r and the Mathematica app on density curves (linked from its notes and slides). Files listed one by
 # one, since the CI of bcd-bausteine-r renders the building blocks in place
@@ -177,3 +181,4 @@ clean:
 	rm -rf lernpfad/statistik-folien/c lernpfad/statistik-folien/.quarto
 	rm -rf lernpfad/statistik-skript/c lernpfad/statistik-skript/.quarto
 	rm -rf lernpfad/veranstaltung/c lernpfad/veranstaltung/.quarto
+	rm -rf lernpfad/studienarbeiten/*/c lernpfad/studienarbeiten/*/.quarto

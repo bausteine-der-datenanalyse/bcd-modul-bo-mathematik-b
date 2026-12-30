@@ -1,0 +1,44 @@
+---
+title: Starkregenereignisse in Deutschland
+betreuende:
+  - M.Sc. Felix Simon (inhaltliche Fragen)
+  - Prof. Dr.-Ing. Christoph Mudersbach (inhaltliche Fragen)
+betreuende-kurz: Mudersbach
+literatur:
+  - "Dokumentation zum R-Paket rdwd: <https://bookdown.org/brry/rdwd>"
+  - "Dokumentation zum R-Paket trend (Mann-Kendall Trend Test): <https://cran.r-project.org/web/packages/trend/trend.pdf>"
+  - "Warnkriterien des DWD: <https://www.dwd.de/DE/wetter/warnungen_aktuell/kriterien/warnkriterien.html>"
+  - "Shumway, Robert H.; Stoffer, David S. (2017): Time series analysis and its applications. With R examples. Fourth edition. Cham: Springer (Springer Texts in Statistics)"
+---
+
+Die statistische Auswertung von Starkregenereignissen spielt eine wichtige Rolle für die Auslegung baulicher Maßnahmen für die Infrastruktur. Darüber hinaus ist es für die Entwicklung von Strategien für Klimaschutz und die Anpassung an den Klimawandel wichtig zu wissen, ob sich die Niederschlagsmengen in Deutschland über die Zeit verändert haben. Hierzu sollen im Rahmen dieser Studienarbeit Niederschlagsdaten des Deutschen Wetterdienstes ausgewertet werden.
+
+Es bietet sich an, hierzu das R-Paket rdwd zu verwenden, mit dem die Daten unmittelbar von den Servern des DWD in R eingelesen werden können. Es handelt sich hierbei um einen sehr umfangreichen Datensatz (rund 6000 Stationen mit Tageswerten und 1000 Stationen mit Minutenwerten). Der Umgang mit diesen Datenmengen stellt eine Herausforderung dar, die Entwicklung geeigneter Strategien (z.B. Zwischenspeicherung von Daten auf der Festplatte) ist Teil der Arbeit und wird mit bewertet.
+
+### 1. Deutschlandweite Niederschlagscharakteristik
+
+Werten Sie statistische Kenngrößen zu den Tageswerten der Niederschläge aus und stellen Sie diese auf einer Karte dar. Die Auswahl der Stationen ist gegebenenfalls sinnvoll einzugrenzen. Interessant sind in diesem Zusammenhang zum Beispiel Mittel- und Maximalwerte, aber auch Streu- oder Konzentrationsmaße. Diskutieren Sie die Ergebnisse im Hinblick auf regionale Unterschiede. Sie können hierzu bei Bedarf neben der Darstellung auf der Karte noch weitere Diagramme verwenden.
+
+### 2. Auswertung von Warnkriterien des Deutschen Wetterdienstes
+
+Der Deutsche Wetterdienst definiert Warnkriterien für extreme Wetterereignisse. Für die Niederschläge sind dies Dauerregen- oder Starkregenereignisse. Untersuchen Sie, wie häufig solche Ereignisse an den Messstationen aufgetreten sind. Verwenden Sie dabei Stationen, für die Daten über einen möglichst langen Zeitraum vorliegen. Wenn Sie das Warnkriterium Starkregen verwenden wollen, dann müssen Sie mit den Werten für Minuten oder zehn Minuten arbeiten.^[Mit Stundenwerten werden bestimmte Ereignisse nicht erkannt.]
+
+Können Sie in den Ergebnissen regionale und saisonale Unterschiede erkennen? Hierzu kann zum Beispiel die Anzahl der Ereignisse pro Monat gezählt werden.
+
+### 3. Linearer Trend über die Anzahl extremer Wetterereignisse
+
+Bestimmen Sie den linearen Trend für die Anzahl extremer Wetterereignisse (aus Punkt 2) für
+
+- den gesamten Beobachtungszeitraum,
+- die Klimaperioden 1971 -- 2000, 1981 -- 2010 sowie 1991 -- 2020.
+
+Die linearen Trends sollen
+
+- in einer geeigneten Form auf der Landkarte dargestellt
+- und mithilfe des Mann-Kendall-Tests auf Signifikanz überprüft werden.
+
+Diskutieren Sie die Ergebnisse. Lassen sich Hinweise auf den Klimawandel erkennen?
+
+### 4. Trockenperioden
+
+In den Jahren 2018 bis 2020 ist in drei Sommern in Folge nur sehr wenig Niederschlag gefallen. Untersuchen Sie, inwieweit es sich hierbei um ein außergewöhnliches Ereignis handelt. Hierzu können Sie zum Beispiel die Niederschlagsmenge in den Sommermonaten in Relation zu den Jahresniederschlägen setzen oder die Anzahl von Tagen zählen, an denen kein Niederschlag gefallen ist. Auch hier ist ggf. die Untersuchung eines linearen Trends von Interesse.
