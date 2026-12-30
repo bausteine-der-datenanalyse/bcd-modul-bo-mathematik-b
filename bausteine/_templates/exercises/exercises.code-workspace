@@ -7,6 +7,7 @@
 	"settings": {
 		"editor.formatOnSave": true,
 		"chat.disableAIFeatures": true,
+		"editor.inlineSuggest.enabled": false,
 		"workbench.startupEditor": "none",
 		"editor.stickyScroll.enabled": false,
 		"files.exclude": {
