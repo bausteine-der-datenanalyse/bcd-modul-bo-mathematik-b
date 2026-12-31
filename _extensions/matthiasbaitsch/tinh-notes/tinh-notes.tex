@@ -8,6 +8,17 @@
 
 \makeindex
 
+% Würfel ⚀ bis ⚅ (für \wurf aus tinh-macros), die Schriften in LaTeX haben die Zeichen nicht
+\usepackage{graphicx}
+\usepackage{fontawesome5}
+\usepackage{newunicodechar}
+\newunicodechar{⚀}{\text{\raisebox{-0.13em}{\scalebox{1.15}{\faDiceOne}}}}
+\newunicodechar{⚁}{\text{\raisebox{-0.13em}{\scalebox{1.15}{\faDiceTwo}}}}
+\newunicodechar{⚂}{\text{\raisebox{-0.13em}{\scalebox{1.15}{\faDiceThree}}}}
+\newunicodechar{⚃}{\text{\raisebox{-0.13em}{\scalebox{1.15}{\faDiceFour}}}}
+\newunicodechar{⚄}{\text{\raisebox{-0.13em}{\scalebox{1.15}{\faDiceFive}}}}
+\newunicodechar{⚅}{\text{\raisebox{-0.13em}{\scalebox{1.15}{\faDiceSix}}}}
+
 % Code etwas kleiner (Codeblöcke sind Verbatim-Umgebungen von fancyvrb, das Quarto lädt)
 \fvset{fontsize=\small}
 
@@ -26,12 +37,17 @@
 \usepackage{float}
 \newcommand{\tinhnofloats}{\floatplacement{table}{H}\floatplacement{figure}{H}}
 \definecolor{tinh-beispiel}{RGB}{233,150,122} % darksalmon
+% Kasten ohne Nummer (::: {.framed}), Aussehen wie bei den Definitionen
+\tcbset{tinh-framed/.style={breakable, colback=black!4, colframe=black, boxrule=1pt, arc=2pt,
+  left=1mm, right=1mm, before upper=\tinhnofloats}}
+\newtcolorbox{tinhframed}{tinh-framed, top=1mm}
 \AtBeginDocument{\ifcsname definition\endcsname
-  \tcolorboxenvironment{definition}{breakable, colback=black!4, colframe=black, boxrule=1pt, arc=2pt,
-    left=1mm, right=1mm, top=0mm, before upper=\tinhnofloats}
+  \tcolorboxenvironment{definition}{tinh-framed, top=0mm}
 \fi
 \ifcsname example\endcsname
   \tcolorboxenvironment{example}{breakable, blanker, borderline west={1.5mm}{0pt}{tinh-beispiel},
     left=3mm, before upper=\tinhnofloats}
 \fi}
 
+% Abstand zwischen den Zeilen von Abbildungen mit layout (Quarto trennt sie nur mit \newline)
+\AddToHook{env/figure/begin}{\renewcommand{\newline}{\\[1em]}}

@@ -12,3 +12,13 @@ function Span(el)
     end
   end
 end
+
+-- ::: {.framed} als #tinh-framed[...]
+function Div(el)
+  if el.classes:includes("framed") then
+    local result = pandoc.Blocks({ pandoc.RawBlock("typst", "#tinh-framed[") })
+    result:extend(el.content)
+    result:insert(pandoc.RawBlock("typst", "]"))
+    return result
+  end
+end

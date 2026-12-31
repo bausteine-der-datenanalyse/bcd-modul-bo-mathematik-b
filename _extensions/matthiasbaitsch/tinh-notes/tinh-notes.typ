@@ -48,7 +48,8 @@
   }
 }
 
-#show figure.where(kind: "definition"): it => tinh-frame(it, " – ", body => block(
+// Kasten ohne Nummer (::: {.framed} per commands.lua), Aussehen wie bei den Definitionen
+#let tinh-framed(body) = block(
   width: 100%,
   fill: rgb("#f5f5f5"),
   stroke: 1.5pt,
@@ -56,7 +57,9 @@
   inset: 0.6em,
   breakable: true,
   body,
-))
+)
+
+#show figure.where(kind: "definition"): it => tinh-frame(it, " – ", tinh-framed)
 
 #show figure.where(kind: "example"): it => tinh-frame(it, ": ", body => block(
   width: 100%,

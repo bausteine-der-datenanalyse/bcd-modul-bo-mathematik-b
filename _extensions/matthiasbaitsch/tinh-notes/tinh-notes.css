@@ -25,7 +25,8 @@
   margin-bottom: 1rem;
 }
 
-.definition {
+.definition,
+.framed {
   background-color: WhiteSmoke;
   border-style: solid;
   border-radius: 5px;
@@ -34,12 +35,15 @@
   margin-bottom: 1rem;
 }
 
-.definition > :last-child {
+.definition > :last-child,
+.framed > :last-child {
     margin-bottom: 0 !important;
 }
 
 dt {
   margin-top: 1.5rem;
+  font-weight: normal;
+  font-style: italic;
 }
 
 dd {
@@ -52,4 +56,9 @@ body .table {
   width: auto;
   margin-left: auto;
   margin-right: auto;
+}
+
+/* MathJax vergrößert Formeln sonst auf die x-Höhe der Textschrift (rund 119 %) */
+mjx-container {
+  font-size: 108% !important;
 }
